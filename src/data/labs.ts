@@ -1,4 +1,6 @@
-export const COURSE = 'https://jangh-lee.github.io/cloud-infrastructure-lecture-example/'
+import { hub } from './docs'
+
+export const COURSE = hub ? '/labs/cloud/' : 'https://jangh-lee.github.io/cloud-infrastructure-lecture-example/'
 export const COURSE_REPO = 'https://github.com/jangh-lee/cloud-infrastructure-lecture-example'
 
 type Lab = [slug: string, title: string, summary: string]

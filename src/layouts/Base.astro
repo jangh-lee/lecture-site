@@ -1,4 +1,5 @@
 ---
+import { hub } from '../data/docs'
 import { domains, quizSets } from '../lib/notes'
 import { current, href } from '../lib/url'
 import '../styles/global.css'
@@ -39,6 +40,7 @@ const groups: { title: string; root: string; items: { label: string; path: strin
     ],
   },
   { title: 'OpenTelemetry', root: '/opentelemetry/', items: [{ label: '번역 문서', path: '/opentelemetry/docs/' }] },
+  ...(hub ? [{ title: '도구', root: '/studio/', items: [{ label: '구성도 편집기', path: '/studio/' }] }] : []),
 ]
 ---
 
