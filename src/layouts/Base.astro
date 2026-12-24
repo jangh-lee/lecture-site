@@ -1,5 +1,5 @@
 ---
-import { domains, NOTES_TITLE } from '../lib/notes'
+import { domains } from '../lib/notes'
 import { current, href } from '../lib/url'
 import '../styles/global.css'
 
@@ -14,25 +14,21 @@ const path = current(Astro.url)
 const site = 'DevOps James 강의'
 const isHome = path === '/'
 
-const groups: { title: string; items: { label: string; path: string; tail?: string; deep?: boolean }[] }[] = [
+const groups: { title: string; root: string; items: { label: string; path: string; tail?: string; deep?: boolean }[] }[] = [
+  { title: 'AI·클라우드 실습', root: '/labs/', items: [{ label: '실습 교안', path: '/labs/' }] },
   {
-    title: '강의',
+    title: 'Backstage',
+    root: '/backstage/',
     items: [
-      { label: '홈', path: '/' },
-      { label: '실습 교안', path: '/labs/' },
-      { label: '번역 문서', path: '/docs/' },
+      { label: '개요', path: '/backstage/' },
+      { label: '번역 문서', path: '/backstage/docs/' },
+      ...domains.map((d) => ({ label: d.title, path: `/backstage/${d.id}/`, tail: `${d.weight}%`, deep: true })),
+      { label: '실습 목록', path: '/backstage/labs/' },
+      { label: '헷갈리는 내용', path: '/backstage/pitfalls/' },
+      { label: '모의고사', path: '/backstage/mock/' },
     ],
   },
-  {
-    title: NOTES_TITLE,
-    items: [
-      { label: '개요', path: '/notes/' },
-      ...domains.map((d) => ({ label: d.title, path: `/notes/${d.id}/`, tail: `${d.weight}%`, deep: true })),
-      { label: '실습 목록', path: '/notes/labs/' },
-      { label: '헷갈리는 내용', path: '/notes/pitfalls/' },
-      { label: '모의고사', path: '/notes/mock/' },
-    ],
-  },
+  { title: 'Kyverno', root: '/kyverno/', items: [{ label: '번역 문서', path: '/kyverno/docs/' }] },
 ]
 ---
 
@@ -59,10 +55,11 @@ const groups: { title: string; items: { label: string; path: string; tail?: stri
     <aside class="sidebar" id="sidebar">
       <a class="brand" href={href('/')}>{site}</a>
       <nav aria-label="주 메뉴">
+        <ul class="nav"><li><a href={href('/')} aria-current={isHome ? 'page' : undefined}>홈</a></li></ul>
         {
           groups.map((g) => (
-            <>
-              <div class="group">{g.title}</div>
+            <details class="group" open={isHome || path.startsWith(g.root)}>
+              <summary>{g.title}</summary>
               <ul class="nav">
                 {g.items.map((i) => (
                   <li>
@@ -73,7 +70,7 @@ const groups: { title: string; items: { label: string; path: string; tail?: stri
                   </li>
                 ))}
               </ul>
-            </>
+            </details>
           ))
         }
       </nav>

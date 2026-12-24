@@ -2,18 +2,19 @@
 import Base from '../layouts/Base.astro'
 import { docSites } from '../data/docs'
 import { labCount, labGroups, labUrl } from '../data/labs'
-import { allLabs, domains, NOTES_TITLE, questionCount } from '../lib/notes'
+import { domains, questionCount } from '../lib/notes'
 import { href } from '../lib/url'
+const [backstage, kyverno] = docSites
 ---
 
-<Base title="홈" description="AI·클라우드 실습 교안, 공식 문서 한국어 번역, 학습 노트">
+<Base title="홈" description="AI·클라우드 실습 교안, Backstage·Kyverno 한국어 문서와 학습 자료">
   <div class="head">
-    <div><h1>AI·클라우드 실습 강의</h1><p class="lead">Naver Cloud 실습 {labCount}개, 한국어 공식 문서, 학습 노트</p></div>
+    <div><h1>AI·클라우드 실습 강의</h1><p class="lead">Naver Cloud 실습 {labCount}개, Backstage, Kyverno</p></div>
     <a class="btn primary" href={labUrl('001-api-server')}>첫 실습 시작</a>
   </div>
   <div class="home">
     <section class="card" aria-labelledby="h-labs">
-      <h2 id="h-labs"><a class="link" href={href('/labs/')}>실습 교안</a></h2>
+      <h2 id="h-labs"><a class="link" href={href('/labs/')}>AI·클라우드 실습</a></h2>
       <div class="groups">
         {labGroups.map((g) => (
           <div>
@@ -24,23 +25,19 @@ import { href } from '../lib/url'
       </div>
     </section>
     <div class="stack">
-      <section class="card" aria-labelledby="h-docs">
-        <h2 id="h-docs"><a class="link" href={href('/docs/')}>번역 문서</a></h2>
+      <section class="card" aria-labelledby="h-backstage">
+        <h2 id="h-backstage"><a class="link" href={href('/backstage/')}>Backstage</a></h2>
         <ul class="rows">
-          {docSites.map((s) => (
-            <li><a href={`${s.url}/`}><strong>{s.name}</strong><span class="muted">{s.summary} · {s.pages}쪽</span></a></li>
+          <li><a href={href('/backstage/docs/')}><strong>번역 문서</strong><span class="muted">{backstage.pages}쪽</span></a></li>
+          {domains.map((d) => (
+            <li><a href={href(`/backstage/${d.id}/`)}><strong>{d.title}</strong><span class="muted">실습 {d.labs.length}개 · 문제 {d.questions.length}개</span></a></li>
           ))}
+          <li><a href={href('/backstage/mock/')}><strong>모의고사</strong><span class="muted">{questionCount}문항 · 90분</span></a></li>
         </ul>
       </section>
-      <section class="card" aria-labelledby="h-notes">
-        <h2 id="h-notes"><a class="link" href={href('/notes/')}>{NOTES_TITLE}</a></h2>
-        <ul class="rows">
-          {domains.map((d) => (
-            <li><a href={href(`/notes/${d.id}/`)}><strong>{d.title}</strong><span class="muted">실습 {d.labs.length}개 · 문제 {d.questions.length}개</span></a></li>
-          ))}
-          <li><a href={href('/notes/mock/')}><strong>모의고사</strong><span class="muted">{questionCount}문항 · 90분</span></a></li>
-        </ul>
-        <span class="sr">실습 {allLabs.length}개</span>
+      <section class="card" aria-labelledby="h-kyverno">
+        <h2 id="h-kyverno">Kyverno</h2>
+        <ul class="rows"><li><a href={href('/kyverno/docs/')}><strong>번역 문서</strong><span class="muted">{kyverno.pages}쪽</span></a></li></ul>
       </section>
     </div>
   </div>

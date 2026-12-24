@@ -1,5 +1,6 @@
 export const docSites = [
   {
+    id: 'backstage',
     name: 'Backstage',
     summary: '개발자 포털 프레임워크',
     url: 'https://jangh-lee.github.io/backstage-docs-ko',
@@ -19,6 +20,7 @@ export const docSites = [
     ],
   },
   {
+    id: 'kyverno',
     name: 'Kyverno',
     summary: '쿠버네티스 정책 엔진',
     url: 'https://jangh-lee.github.io/kyverno-docs-ko',

@@ -4,7 +4,7 @@ import { allLabs, domains, NOTES_TITLE } from '../../lib/notes'
 import { href } from '../../lib/url'
 ---
 
-<Base title="실습 목록" crumbs={[[NOTES_TITLE, '/notes/']]} description="Backstage 로컬 실습 목록" notice>
+<Base title="실습 목록" crumbs={[[NOTES_TITLE, '/backstage/']]} description="Backstage 로컬 실습 목록" notice>
   <div class="head"><div><h1>실습 목록</h1><p class="lead"><span id="done">0</span>/{allLabs.length} 완료</p></div></div>
   <div class="cols">
     {domains.map((d) => (
@@ -12,7 +12,7 @@ import { href } from '../../lib/url'
         <h2>{d.title}</h2>
         <ul class="rows">
           {d.labs.map((l) => (
-            <li><a class="lab" href={href(`/notes/${d.id}/labs/#${l.id}`)} data-lab={l.id}><span><span class="id">{l.id}</span> {l.title}</span><span class="muted small">{l.time}</span></a></li>
+            <li><a class="lab" href={href(`/backstage/${d.id}/labs/#${l.id}`)} data-lab={l.id}><span><span class="id">{l.id}</span> {l.title}</span><span class="muted small">{l.time}</span></a></li>
           ))}
         </ul>
       </section>

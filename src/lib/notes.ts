@@ -41,7 +41,7 @@ export interface Domain {
   labs: Lab[]
 }
 
-export const NOTES_TITLE = '개발자 포털 학습 노트'
+export const NOTES_TITLE = 'Backstage'
 export const domains = data as Domain[]
 export const allLabs = domains.flatMap((d) => d.labs)
 export const questionCount = domains.reduce((n, d) => n + d.questions.length, 0)

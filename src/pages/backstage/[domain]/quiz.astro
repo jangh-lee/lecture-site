@@ -8,7 +8,7 @@ const { d } = Astro.props as { d: Domain }
 const topics = new Map(d.topics.map((t) => [t.id, t.nameKo]))
 ---
 
-<Base title="연습문제" crumbs={[[NOTES_TITLE, '/notes/'], [d.title, `/notes/${d.id}/`]]} description={`${d.title} 연습문제`} notice>
+<Base title="연습문제" crumbs={[[NOTES_TITLE, '/backstage/'], [d.title, `/backstage/${d.id}/`]]} description={`${d.title} 연습문제`} notice>
   <DomainHead domain={d} tab="quiz" />
   <div class="toolbar"><span class="num" id="score" role="status">0/{d.questions.length} 풀이</span><button class="btn" type="button" id="reset">다시 풀기</button></div>
   <div id="quiz">{d.questions.map((q, i) => <Question q={q} index={i} topic={topics.get(q.topic) ?? ''} />)}</div>

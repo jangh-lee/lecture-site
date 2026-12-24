@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro'
+import { docSites } from '../../data/docs'
+export const getStaticPaths = () => docSites.map((s) => ({ params: { product: s.id }, props: { s } }))
+const { s } = Astro.props as { s: (typeof docSites)[number] }
+---
+
+<Base title={`${s.name} 번역 문서`} crumbs={s.id === 'backstage' ? [[s.name, '/backstage/']] : []} description={`${s.name} 공식 문서 한국어 번역`}>
+  <div class="head">
+    <div><h1 data-pagefind-meta="title">{s.name} 번역 문서</h1><p class="lead">{s.summary} · {s.pages}쪽 · 원문 {s.version} · 번역 {s.date}</p></div>
+    <div class="toolbar"><a class="btn" href={s.origin}>원문</a><a class="btn primary" href={`${s.url}/`}>문서 열기</a></div>
+  </div>
+  <section class="card">
+    <h2>주요 문서</h2>
+    <ul class="rows">{s.sections.map(([label, path]) => <li><a href={s.url + path}>{label}</a></li>)}</ul>
+  </section>
+</Base>

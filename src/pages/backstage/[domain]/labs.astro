@@ -9,7 +9,7 @@ export const getStaticPaths = () => domains.map((d) => ({ params: { domain: d.id
 const { d } = Astro.props as { d: Domain }
 ---
 
-<Base title="실습" crumbs={[[NOTES_TITLE, '/notes/'], [d.title, `/notes/${d.id}/`]]} description={`${d.title} 실습`} notice>
+<Base title="실습" crumbs={[[NOTES_TITLE, '/backstage/'], [d.title, `/backstage/${d.id}/`]]} description={`${d.title} 실습`} notice>
   <DomainHead domain={d} tab="labs" />
   {d.labs.map((l, i) => (
     <details class="item" id={l.id} open={i === 0}>

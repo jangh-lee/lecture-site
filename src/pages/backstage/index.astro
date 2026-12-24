@@ -3,18 +3,18 @@ import Base from '../../layouts/Base.astro'
 import { domains, NOTES_TITLE, questionCount } from '../../lib/notes'
 import { href } from '../../lib/url'
 const order = [
-  ['로컬에서 앱을 만들고 이미지까지 빌드', '/notes/workflow/labs/'],
-  ['설정 파일과 클라이언트·서버 구조 확인', '/notes/infra/labs/'],
-  ['엔티티 YAML을 등록하고 오류 추적', '/notes/catalog/labs/'],
-  ['플러그인을 만들어 화면에 연결', '/notes/custom/labs/'],
-  ['모의고사로 약한 영역 찾기', '/notes/mock/'],
+  ['로컬에서 앱을 만들고 이미지까지 빌드', '/backstage/workflow/labs/'],
+  ['설정 파일과 클라이언트·서버 구조 확인', '/backstage/infra/labs/'],
+  ['엔티티 YAML을 등록하고 오류 추적', '/backstage/catalog/labs/'],
+  ['플러그인을 만들어 화면에 연결', '/backstage/custom/labs/'],
+  ['모의고사로 약한 영역 찾기', '/backstage/mock/'],
 ] as const
 const color = (i: number) => `var(--chart-${i + 1})`
 ---
 
 <Base title={NOTES_TITLE} description="Backstage 공식 문서를 바탕으로 정리한 요약, 실습, 연습문제. CBA 시험 대비" notice>
   <div class="head">
-    <div><h1>{NOTES_TITLE}</h1><p class="lead">Backstage 요약·실습·연습문제, CBA 시험 대비</p></div>
+    <div><h1>{NOTES_TITLE}</h1><p class="lead">번역 문서, 요약, 실습, 연습문제 · CBA 시험 대비</p></div>
     <a class="btn" href="https://github.com/cncf/curriculum/blob/main/CBA_Curriculum.pdf">공식 커리큘럼</a>
   </div>
   <div class="cols">
@@ -29,7 +29,7 @@ const color = (i: number) => `var(--chart-${i + 1})`
     <section class="card">
       <h2>연습문제 진행</h2>
       {domains.map((d, i) => (
-        <a class="meter" href={href(`/notes/${d.id}/quiz/`)} data-progress={d.questions.map((q) => q.id).join(' ')}>
+        <a class="meter" href={href(`/backstage/${d.id}/quiz/`)} data-progress={d.questions.map((q) => q.id).join(' ')}>
           <span>{d.title}</span><span class="track"><span style={`background:${color(i)}`} /></span><span class="num muted">0/{d.questions.length}</span>
         </a>
       ))}
@@ -44,7 +44,6 @@ const color = (i: number) => `var(--chart-${i + 1})`
       <ul class="list">
         <li><a class="link" href="https://training.linuxfoundation.org/certification/certified-backstage-associate-cba/">응시 안내</a></li>
         <li><a class="link" href="https://training.linuxfoundation.org/?s=LFS142">LFS142 무료 입문 강의</a></li>
-        <li><a class="link" href="https://jangh-lee.github.io/backstage-docs-ko/">Backstage 한국어 문서</a></li>
       </ul>
     </section>
   </div>

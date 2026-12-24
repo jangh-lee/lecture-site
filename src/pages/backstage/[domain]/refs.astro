@@ -10,7 +10,7 @@ const items = d.resources
   .sort((a, b) => Number(b.first) - Number(a.first) || Number(!!b.ko) - Number(!!a.ko))
 ---
 
-<Base title="문서" crumbs={[[NOTES_TITLE, '/notes/'], [d.title, `/notes/${d.id}/`]]} description={`${d.title} 관련 공식 문서`} notice>
+<Base title="문서" crumbs={[[NOTES_TITLE, '/backstage/'], [d.title, `/backstage/${d.id}/`]]} description={`${d.title} 관련 공식 문서`} notice>
   <DomainHead domain={d} tab="refs" />
   <table>
     <thead><tr><th scope="col">문서</th><th scope="col">내용</th><th scope="col" class="nowrap">원문</th></tr></thead>

@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro'
 import { domains, NOTES_TITLE, questionCount } from '../../lib/notes'
 ---
 
-<Base title="모의고사" crumbs={[[NOTES_TITLE, '/notes/']]} description="Backstage 자작 모의고사" notice>
+<Base title="모의고사" crumbs={[[NOTES_TITLE, '/backstage/']]} description="Backstage 자작 모의고사" notice>
   <div id="mock" data-phase="idle" data-pagefind-ignore>
     <div class="head"><div><h1>모의고사</h1><p class="lead">{questionCount}문항 · 90분 · 목표 75%</p></div><button class="btn primary" type="button" id="start">시작</button></div>
     <div class="toolbar sticky" id="bar" hidden>
@@ -28,7 +28,7 @@ import { domains, NOTES_TITLE, questionCount } from '../../lib/notes'
   import { load, save } from '../../scripts/store'
 
   const LIMIT = 90 * 60
-  const KEY = 'notes:mock'
+  const KEY = 'backstage:mock'
   interface State { phase: 'idle' | 'run' | 'done'; order: string[]; picks: Record<string, number>; start: number }
   const $ = (id: string) => document.getElementById(id)!
   const paper = $('paper')
