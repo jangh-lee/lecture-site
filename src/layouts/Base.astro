@@ -1,5 +1,5 @@
 ---
-import { domains } from '../lib/notes'
+import { domains, quizSets } from '../lib/notes'
 import { current, href } from '../lib/url'
 import '../styles/global.css'
 
@@ -28,7 +28,16 @@ const groups: { title: string; root: string; items: { label: string; path: strin
       { label: '모의고사', path: '/backstage/mock/' },
     ],
   },
-  { title: 'Kyverno', root: '/kyverno/', items: [{ label: '번역 문서', path: '/kyverno/docs/' }] },
+  {
+    title: 'Kyverno',
+    root: '/kyverno/',
+    items: [
+      { label: '개요', path: '/kyverno/' },
+      { label: '번역 문서', path: '/kyverno/docs/' },
+      ...quizSets.kyverno.map((d) => ({ label: d.title, path: `/kyverno/${d.id}/` })),
+      { label: '모의고사', path: '/kyverno/mock/' },
+    ],
+  },
 ]
 ---
 

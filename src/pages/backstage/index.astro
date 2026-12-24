@@ -1,6 +1,7 @@
 ---
+import Progress from '../../components/Progress.astro'
 import Base from '../../layouts/Base.astro'
-import { domains, NOTES_TITLE, questionCount } from '../../lib/notes'
+import { domains, NOTES_TITLE } from '../../lib/notes'
 import { href } from '../../lib/url'
 const order = [
   ['로컬에서 앱을 만들고 이미지까지 빌드', '/backstage/workflow/labs/'],
@@ -26,15 +27,7 @@ const color = (i: number) => `var(--chart-${i + 1})`
       <ul class="legend">{domains.map((d, i) => <li><i style={`background:${color(i)}`} />{d.title}<b class="num">{d.weight}%</b></li>)}</ul>
       <p class="muted">Customizing Backstage가 32%로 가장 크고 나머지는 22~24%로 비슷하다. 플러그인과 React 코드를 다루는 영역이라 실습 시간이 더 필요하다. 이 영역의 실습 네 개를 먼저 계획에 넣는다.</p>
     </section>
-    <section class="card">
-      <h2>연습문제 진행</h2>
-      {domains.map((d, i) => (
-        <a class="meter" href={href(`/backstage/${d.id}/quiz/`)} data-progress={d.questions.map((q) => q.id).join(' ')}>
-          <span>{d.title}</span><span class="track"><span style={`background:${color(i)}`} /></span><span class="num muted">0/{d.questions.length}</span>
-        </a>
-      ))}
-      <p class="muted" id="insight" data-total={questionCount}>아직 푼 문제가 없다. 영역마다 15문항이며 기록은 이 브라우저에만 남는다.</p>
-    </section>
+    <Progress product="backstage" path={(id) => `/backstage/${id}/quiz/`} />
     <section class="card">
       <h2>학습 순서</h2>
       <ol class="list">{order.map(([label, to]) => <li><a class="link" href={href(to)}>{label}</a></li>)}</ol>
@@ -54,25 +47,4 @@ const color = (i: number) => `var(--chart-${i + 1})`
   .legend li { display: flex; align-items: center; gap: 0.5rem; }
   .legend i { width: 0.625rem; height: 0.625rem; border-radius: 2px; }
   .legend b { margin-left: auto; font-weight: 500; }
-  #insight { margin-top: 0.75rem; }
-  .meter:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 </style>
-<script>
-  import { ANSWERS, load, type Answers } from '../../scripts/store'
-  const answers = load<Answers>(ANSWERS, {})
-  let solved = 0
-  let least: { name: string; rate: number } | undefined
-  for (const row of document.querySelectorAll<HTMLElement>('[data-progress]')) {
-    const ids = row.dataset.progress!.split(' ')
-    const done = ids.filter((id) => id in answers).length
-    solved += done
-    row.querySelector<HTMLElement>('.track > span')!.style.width = `${(done / ids.length) * 100}%`
-    row.querySelector('.num')!.textContent = `${done}/${ids.length}`
-    const rate = done / ids.length
-    if (!least || rate < least.rate) least = { name: row.firstElementChild!.textContent!, rate }
-  }
-  const insight = document.getElementById('insight')!
-  const total = Number(insight.dataset.total)
-  if (solved === total) insight.textContent = `${total}문항을 모두 풀었다. 모의고사로 영역별 정답률을 확인한다.`
-  else if (solved) insight.textContent = `${total}문항 중 ${solved}문항을 풀었다. 진행이 가장 느린 영역은 ${least!.name}이다. 이 영역부터 이어서 푼다.`
-</script>

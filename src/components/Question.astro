@@ -1,8 +1,7 @@
 ---
-import { inline, koreanDoc, type Question } from '../lib/notes'
+import { inline, type Question } from '../lib/notes'
 interface Props { q: Question; index: number; topic: string }
 const { q, index, topic } = Astro.props
-const ko = q.source && koreanDoc(q.source)
 ---
 
 <article class="q" data-q={q.id} data-answer={q.answer} aria-labelledby={`${q.id}-stem`}>
@@ -12,5 +11,5 @@ const ko = q.source && koreanDoc(q.source)
   <div class="opts" role="group" aria-labelledby={`${q.id}-stem`}>
     {q.options.map((o, i) => <button class="opt" type="button" aria-pressed="false" data-i={i}><b data-pagefind-ignore>{'ABCDE'[i]}</b><span set:html={inline(o)} /><i /></button>)}
   </div>
-  <div class="exp" role="status"><div hidden data-pagefind-ignore><p set:html={inline(q.explain)} />{q.source && <p class="small"><a class="link" href={ko || q.source}>근거 문서</a>{ko && <>{' '}<a class="link muted" href={q.source}>원문</a></>}</p>}</div></div>
+  <div class="exp" role="status"><div hidden data-pagefind-ignore><p set:html={inline(q.explain)} />{q.source && <p class="small"><a class="link" href={q.source}>근거 문서</a></p>}</div></div>
 </article>

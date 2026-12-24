@@ -1,0 +1,12 @@
+---
+import Quiz from '../../components/Quiz.astro'
+import Base from '../../layouts/Base.astro'
+import { quizSets, type QuizSet } from '../../lib/notes'
+export const getStaticPaths = () => quizSets.kyverno.map((d) => ({ params: { set: d.id }, props: { d } }))
+const { d } = Astro.props as { d: QuizSet }
+---
+
+<Base title={d.title} crumbs={[['Kyverno', '/kyverno/']]} description={`Kyverno ${d.title} 연습문제`} notice>
+  <div class="head"><div><h1>{d.title}</h1><p class="lead">연습문제 {d.questions.length}개</p></div></div>
+  <Quiz product="kyverno" questions={d.questions} />
+</Base>

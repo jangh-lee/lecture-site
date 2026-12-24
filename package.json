@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check && python3 scripts/check-quotes.py"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

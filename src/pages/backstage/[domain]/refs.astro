@@ -13,10 +13,10 @@ const items = d.resources
 <Base title="문서" crumbs={[[NOTES_TITLE, '/backstage/'], [d.title, `/backstage/${d.id}/`]]} description={`${d.title} 관련 공식 문서`} notice>
   <DomainHead domain={d} tab="refs" />
   <table>
-    <thead><tr><th scope="col">문서</th><th scope="col">내용</th><th scope="col" class="nowrap">원문</th></tr></thead>
+    <thead><tr><th scope="col">문서</th><th scope="col">내용</th></tr></thead>
     <tbody>
       {items.map((r) => (
-        <tr><td><a class="link" href={r.ko ?? r.url}>{r.title}</a>{r.ko && <span class="muted small"> 한국어</span>}</td><td class="muted">{r.why}</td><td class="nowrap">{r.ko ? <a class="link" href={r.url} aria-label={`${r.title} 원문`}>원문</a> : <span class="muted">영문</span>}</td></tr>
+        <tr><td><a class="link" href={r.ko?.url ?? r.url}>{r.ko?.title ?? r.title}</a>{!r.ko && <span class="muted small"> 영문</span>}</td><td class="muted">{r.why}</td></tr>
       ))}
     </tbody>
   </table>

@@ -5,10 +5,10 @@ export const getStaticPaths = () => docSites.map((s) => ({ params: { product: s.
 const { s } = Astro.props as { s: (typeof docSites)[number] }
 ---
 
-<Base title={`${s.name} 번역 문서`} crumbs={s.id === 'backstage' ? [[s.name, '/backstage/']] : []} description={`${s.name} 공식 문서 한국어 번역`}>
+<Base title={`${s.name} 번역 문서`} crumbs={[[s.name, `/${s.id}/`]]} description={`${s.name} 공식 문서 한국어 번역`}>
   <div class="head">
-    <div><h1 data-pagefind-meta="title">{s.name} 번역 문서</h1><p class="lead">{s.summary} · {s.pages}쪽 · 원문 {s.version} · 번역 {s.date}</p></div>
-    <div class="toolbar"><a class="btn" href={s.origin}>원문</a><a class="btn primary" href={`${s.url}/`}>문서 열기</a></div>
+    <div><h1 data-pagefind-meta="title">{s.name} 번역 문서</h1><p class="lead">{s.summary} · {s.pages}쪽 · {s.version} 기준 · 번역 {s.date}</p></div>
+    <div class="toolbar"><a class="btn primary" href={`${s.url}/`}>문서 열기</a></div>
   </div>
   <section class="card">
     <h2>주요 문서</h2>

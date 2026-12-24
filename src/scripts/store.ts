@@ -14,5 +14,5 @@ export function save(key: string, value: unknown) {
   }
 }
 export type Answers = Record<string, number>
-export const ANSWERS = 'backstage:answers'
+export const answersKey = (product: string) => `${product}:answers`
 export const LABS = 'backstage:labs'

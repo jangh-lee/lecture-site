@@ -1,34 +1,34 @@
 ---
-import Question from '../../components/Question.astro'
-import Base from '../../layouts/Base.astro'
-import { domains, NOTES_TITLE, questionCount } from '../../lib/notes'
+import { countOf, quizSets, type Product } from '../lib/notes'
+import Question from './Question.astro'
+interface Props { product: Product }
+const { product } = Astro.props
+const sets = quizSets[product]
 ---
 
-<Base title="모의고사" crumbs={[[NOTES_TITLE, '/backstage/']]} description="Backstage 자작 모의고사" notice>
-  <div id="mock" data-phase="idle" data-pagefind-ignore>
-    <div class="head"><div><h1>모의고사</h1><p class="lead">{questionCount}문항 · 90분 · 목표 75%</p></div><button class="btn primary" type="button" id="start">시작</button></div>
-    <div class="toolbar sticky" id="bar" hidden>
-      <span class="num" id="timer" role="timer">90:00</span><span class="muted num" id="count"></span><span class="grow"></span>
-      <button class="btn" type="button" id="quit">그만두기</button><button class="btn primary" type="button" id="submit">제출</button>
-    </div>
-    <section class="card" id="result" tabindex="-1" hidden>
-      <h2 id="total"></h2>
-      {domains.map((d, i) => <div class="meter" data-domain={d.id}><span>{d.title}</span><span class="track"><span style={`background:var(--chart-${i + 1})`} /></span><span class="num"></span></div>)}
-      <p class="muted" id="analysis"></p>
-    </section>
-    <h2 id="wrong" style="margin-top:2rem" hidden></h2>
-    <div id="paper" hidden>
-      {domains.map((d) => d.questions.map((q, i) => <div data-of={d.id}><Question q={q} index={i} topic={d.title} /></div>))}
-    </div>
+<div id="mock" data-product={product} data-pagefind-ignore>
+  <div class="head"><div><h1>모의고사</h1><p class="lead">{countOf(product)}문항 · 90분 · 목표 75%</p></div><button class="btn primary" type="button" id="start">시작</button></div>
+  <div class="toolbar sticky" id="bar" hidden>
+    <span class="num" id="timer" role="timer">90:00</span><span class="muted num" id="count"></span><span class="grow"></span>
+    <button class="btn" type="button" id="quit">그만두기</button><button class="btn primary" type="button" id="submit">제출</button>
   </div>
-</Base>
+  <section class="card" id="result" tabindex="-1" hidden>
+    <h2 id="total"></h2>
+    {sets.map((d, i) => <div class="meter" data-domain={d.id}><span>{d.title}</span><span class="track"><span style={`background:var(--chart-${i + 1})`} /></span><span class="num"></span></div>)}
+    <p class="muted" id="analysis"></p>
+  </section>
+  <h2 id="wrong" style="margin-top:2rem" hidden></h2>
+  <div id="paper" hidden>
+    {sets.map((d) => d.questions.map((q, i) => <div data-of={d.id}><Question q={q} index={i} topic={d.title} /></div>))}
+  </div>
+</div>
 
 <script>
-  import { isRight, onPick, paint } from '../../scripts/question'
-  import { load, save } from '../../scripts/store'
+  import { isRight, onPick, paint } from '../scripts/question'
+  import { load, save } from '../scripts/store'
 
   const LIMIT = 90 * 60
-  const KEY = 'backstage:mock'
+  const KEY = `${document.getElementById('mock')!.dataset.product}:mock`
   interface State { phase: 'idle' | 'run' | 'done'; order: string[]; picks: Record<string, number>; start: number }
   const $ = (id: string) => document.getElementById(id)!
   const paper = $('paper')
