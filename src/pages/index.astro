@@ -13,6 +13,7 @@ const [backstage, kyverno, otel] = docSites
     <a class="btn primary" href={labUrl('001-api-server')}>첫 실습 시작</a>
   </div>
   <div class="home">
+    <div class="stack">
     <section class="card" aria-labelledby="h-labs">
       <h2 id="h-labs"><a class="link" href={href('/labs/')}>AI·클라우드 실습</a></h2>
       <div class="groups">
@@ -24,6 +25,13 @@ const [backstage, kyverno, otel] = docSites
         ))}
       </div>
     </section>
+      {hub && (
+        <section class="card" aria-labelledby="h-tools">
+          <h2 id="h-tools">도구</h2>
+          <ul class="rows"><li><a href={href('/studio/')}><strong>구성도 편집기</strong><span class="muted">클라우드 구성도</span></a></li></ul>
+        </section>
+      )}
+    </div>
     <div class="stack">
       <section class="card" aria-labelledby="h-backstage">
         <h2 id="h-backstage"><a class="link" href={href('/backstage/')}>Backstage</a></h2>
@@ -46,12 +54,6 @@ const [backstage, kyverno, otel] = docSites
         <h2 id="h-otel"><a class="link" href={href('/opentelemetry/docs/')}>OpenTelemetry</a></h2>
         <ul class="rows"><li><a href={href('/opentelemetry/docs/')}><strong>번역 문서</strong><span class="muted">{otel.pages}쪽</span></a></li></ul>
       </section>
-      {hub && (
-        <section class="card" aria-labelledby="h-tools">
-          <h2 id="h-tools">도구</h2>
-          <ul class="rows"><li><a href={href('/studio/')}><strong>구성도 편집기</strong><span class="muted">클라우드 구성도</span></a></li></ul>
-        </section>
-      )}
     </div>
   </div>
 </Base>
