@@ -1,0 +1,35 @@
+---
+import type { Product, QuizSet } from '../lib/notes'
+import Question from './Question.astro'
+interface Props { product: Product; questions: QuizSet['questions'] }
+const { product, questions } = Astro.props
+---
+
+<div class="toolbar"><span class="num" id="score" role="status">0/{questions.length} 풀이</span><button class="btn" type="button" id="reset">다시 풀기</button></div>
+<div id="quiz" data-product={product}>{questions.map((q, i) => <Question q={q} index={i} topic={q.topic} />)}</div>
+
+<script>
+  import { isRight, onPick, paint } from '../scripts/question'
+  import { answersKey, load, save, type Answers } from '../scripts/store'
+  const quiz = document.getElementById('quiz')!
+  const key = answersKey(quiz.dataset.product!)
+  const answers = load<Answers>(key, {})
+  const items = [...quiz.querySelectorAll<HTMLElement>('.q')]
+  const render = () => {
+    for (const el of items) paint(el, answers[el.dataset.q!], el.dataset.q! in answers)
+    const done = items.filter((el) => el.dataset.q! in answers)
+    const right = done.filter((el) => isRight(el, answers[el.dataset.q!])).length
+    document.getElementById('score')!.textContent = `${done.length}/${items.length} 풀이 · ${right} 정답`
+  }
+  onPick(quiz, (el, i) => {
+    answers[el.dataset.q!] = i
+    save(key, answers)
+    render()
+  })
+  document.getElementById('reset')!.addEventListener('click', () => {
+    for (const el of items) delete answers[el.dataset.q!]
+    save(key, answers)
+    render()
+  })
+  render()
+</script>

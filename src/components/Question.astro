@@ -1,0 +1,15 @@
+---
+import { inline, type Question } from '../lib/notes'
+interface Props { q: Question; index: number; topic: string }
+const { q, index, topic } = Astro.props
+---
+
+<article class="q" data-q={q.id} data-answer={q.answer} aria-labelledby={`${q.id}-stem`}>
+  <p class="muted small"><span data-no>{index + 1}</span>. {topic}</p>
+  <p class="stem" id={`${q.id}-stem`} set:html={inline(q.q)} />
+  {q.code && <pre class="stem-code" tabindex="0"><code>{q.code}</code></pre>}
+  <div class="opts" role="group" aria-labelledby={`${q.id}-stem`}>
+    {q.options.map((o, i) => <button class="opt" type="button" aria-pressed="false" data-i={i}><b data-pagefind-ignore>{'ABCDE'[i]}</b><span set:html={inline(o)} /><i /></button>)}
+  </div>
+  <div class="exp" role="status"><div hidden data-pagefind-ignore><p set:html={inline(q.explain)} />{q.source && <p class="small"><a class="link" href={q.source}>근거 문서</a></p>}</div></div>
+</article>

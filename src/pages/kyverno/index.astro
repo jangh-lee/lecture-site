@@ -1,0 +1,17 @@
+---
+import Progress from '../../components/Progress.astro'
+import { docSites } from '../../data/docs'
+import Base from '../../layouts/Base.astro'
+const site = docSites[1]
+---
+
+<Base title="Kyverno" description="Kyverno 한국어 문서와 연습문제" notice>
+  <div class="head"><div><h1>Kyverno</h1><p class="lead">번역 문서와 연습문제 · {site.version} 기준</p></div><a class="btn primary" href={`${site.url}/`}>문서 열기</a></div>
+  <div class="cols">
+    <Progress product="kyverno" path={(id) => `/kyverno/${id}/`} />
+    <section class="card">
+      <h2>주요 문서</h2>
+      <ul class="rows">{site.sections.map(([label, path]) => <li><a href={site.url + path}>{label}</a></li>)}</ul>
+    </section>
+  </div>
+</Base>

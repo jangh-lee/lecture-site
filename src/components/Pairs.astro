@@ -1,0 +1,16 @@
+---
+import { inline, type Lab } from '../lib/notes'
+interface Props { items: NonNullable<Lab['traps']> }
+---
+
+<table class="pairs">
+  <thead><tr><th scope="col">틀린 내용</th><th scope="col">맞는 내용</th></tr></thead>
+  <tbody>
+    {Astro.props.items.map((t) => (
+      <tr>
+        <td class="muted" set:html={inline(t.wrong)} />
+        <td><div set:html={inline(t.right)} />{t.why && <div class="muted small" set:html={inline(t.why)} />}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

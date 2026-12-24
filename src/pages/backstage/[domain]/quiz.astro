@@ -1,0 +1,14 @@
+---
+import DomainHead from '../../../components/DomainHead.astro'
+import Quiz from '../../../components/Quiz.astro'
+import Base from '../../../layouts/Base.astro'
+import { domains, NOTES_TITLE, quizSets, type Domain } from '../../../lib/notes'
+export const getStaticPaths = () => domains.map((d) => ({ params: { domain: d.id }, props: { d } }))
+const { d } = Astro.props as { d: Domain }
+const { questions } = quizSets.backstage.find((s) => s.id === d.id)!
+---
+
+<Base title="연습문제" crumbs={[[NOTES_TITLE, '/backstage/'], [d.title, `/backstage/${d.id}/`]]} description={`${d.title} 연습문제`} notice>
+  <DomainHead domain={d} tab="quiz" />
+  <Quiz product="backstage" questions={questions} />
+</Base>

@@ -1,0 +1,12 @@
+---
+import { Code } from 'astro:components'
+import type { ComponentProps } from 'astro/types'
+
+interface Props { label: string; lang: string; src: string }
+const { label, lang, src } = Astro.props
+---
+
+<div class="codebox">
+  <div><span>{label}</span><button type="button" data-copy>복사</button></div>
+  <Code code={src} lang={lang as ComponentProps<typeof Code>['lang']} themes={{ light: 'github-light', dark: 'github-dark' }} defaultColor={false} />
+</div>

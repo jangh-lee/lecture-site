@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro'
+import { allLabs, domains, NOTES_TITLE } from '../../lib/notes'
+import { href } from '../../lib/url'
+---
+
+<Base title="실습 목록" crumbs={[[NOTES_TITLE, '/backstage/']]} description="Backstage 로컬 실습 목록" notice>
+  <div class="head"><div><h1>실습 목록</h1><p class="lead"><span id="done">0</span>/{allLabs.length} 완료</p></div></div>
+  <div class="cols">
+    {domains.map((d) => (
+      <section class="card">
+        <h2>{d.title}</h2>
+        <ul class="rows">
+          {d.labs.map((l) => (
+            <li><a class="lab" href={href(`/backstage/${d.id}/labs/#${l.id}`)} data-lab={l.id}><span><span class="id">{l.id}</span> {l.title}</span><span class="muted small">{l.time}</span></a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>.lab { grid-template-columns: minmax(0, 1fr) auto; }</style>
+<script>
+  import { LABS, load } from '../../scripts/store'
+  const done = load<Record<string, boolean>>(LABS, {})
+  let n = 0
+  for (const a of document.querySelectorAll<HTMLElement>('[data-lab]')) {
+    if (!done[a.dataset.lab!]) continue
+    n++
+    a.lastElementChild!.textContent = '완료'
+  }
+  document.getElementById('done')!.textContent = String(n)
+</script>
