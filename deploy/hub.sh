@@ -32,8 +32,8 @@ push() {
   [ -f "$OUT/index.html" ] && [ -f "$OUT/labs/cloud/index.html" ] && [ -f "$OUT/docs/opentelemetry/index.html" ] || { echo "먼저 build" >&2; exit 1; }
   release=$(date +%Y%m%d-%H%M%S)
   ssh "$HOST" "sudo -n install -d -o ubuntu -g ubuntu /var/www/lec /var/www/lec/releases && mkdir /var/www/lec/releases/$release"
-  rsync -a --delete --chmod=D755,F644 --link-dest=../../current/ "$OUT/" "$HOST:/var/www/lec/releases/$release/"
-  ssh "$HOST" "cd /var/www/lec && ln -sfn releases/$release next && mv -T next current && ls -1d releases/* | head -n -3 | xargs -r rm -rf && readlink current"
+  rsync -a --delete --link-dest=../../current/ "$OUT/" "$HOST:/var/www/lec/releases/$release/"
+  ssh "$HOST" "cd /var/www/lec && chmod -R u=rwX,go=rX releases/$release && ln -sfn releases/$release next && mv -T next current && ls -1d releases/* | head -n -3 | xargs -r rm -rf && readlink current"
 }
 
 rollback() {
