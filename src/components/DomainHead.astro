@@ -1,0 +1,14 @@
+---
+import type { Domain } from '../lib/notes'
+import { href } from '../lib/url'
+interface Props { domain: Domain; tab: '' | 'labs' | 'quiz' | 'refs' }
+const { domain: d, tab } = Astro.props
+const tabs = [['', '요약'], ['labs', `실습 ${d.labs.length}`], ['quiz', `연습문제 ${d.questions.length}`], ['refs', '문서']] as const
+---
+
+<div class="head"><div><h1 data-pagefind-meta="title">{d.title}{tab && <span class="sr"> {tabs.find((t) => t[0] === tab)![1]}</span>}</h1><p class="lead">시험 비중 {d.weight}%</p></div></div>
+<nav class="tabs" aria-label={`${d.title} 자료`}>
+  {tabs.map(([id, label]) => (
+    <a href={href(`/backstage/${d.id}/${id && id + '/'}`)} aria-current={id === tab ? 'page' : undefined}>{label}</a>
+  ))}
+</nav>

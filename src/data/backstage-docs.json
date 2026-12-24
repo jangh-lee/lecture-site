@@ -1,0 +1,1954 @@
+{
+"/docs/accessibility": [
+"/docs/accessibility/",
+"Backstage 접근성"
+],
+"/docs/accessibility/index": [
+"/docs/accessibility/",
+"Backstage 접근성"
+],
+"/docs/ai/ai-in-the-catalog": [
+"/docs/ai/ai-in-the-catalog/",
+"소프트웨어 카탈로그의 AI"
+],
+"/docs/ai": [
+"/docs/ai/",
+"개요"
+],
+"/docs/ai/overview": [
+"/docs/ai/",
+"개요"
+],
+"/docs/ai/mcp-actions": [
+"/docs/ai/mcp-actions/",
+"MCP Actions 백엔드"
+],
+"/docs/ai/skills": [
+"/docs/ai/skills/",
+"공개된 스킬"
+],
+"/docs/ai/well-known-actions": [
+"/docs/ai/well-known-actions/",
+"잘 알려진 액션"
+],
+"/docs/ai/well-known-skills": [
+"/docs/ai/well-known-skills/",
+"잘 알려진 공개 스킬"
+],
+"/docs/api/deprecations": [
+"/docs/api/deprecations/",
+"사용 중단 목록"
+],
+"/docs/api/utility-apis": [
+"/docs/api/utility-apis/",
+"유틸리티 API"
+],
+"/docs/architecture-decisions/adrs-adr000": [
+"/docs/architecture-decisions/adrs-adr000/",
+"ADR000: [제목]"
+],
+"/docs/architecture-decisions/adrs-adr001": [
+"/docs/architecture-decisions/adrs-adr001/",
+"ADR001: 아키텍처 결정 기록(ADR) 로그"
+],
+"/docs/architecture-decisions/adrs-adr002": [
+"/docs/architecture-decisions/adrs-adr002/",
+"ADR002: 기본 소프트웨어 카탈로그 파일 형식"
+],
+"/docs/architecture-decisions/adrs-adr003": [
+"/docs/architecture-decisions/adrs-adr003/",
+"ADR003: 기본 내보내기를 피하고 이름 있는 내보내기를 선호한다"
+],
+"/docs/architecture-decisions/adrs-adr004": [
+"/docs/architecture-decisions/adrs-adr004/",
+"ADR004: 모듈 내보내기 구조"
+],
+"/docs/architecture-decisions/adrs-adr005": [
+"/docs/architecture-decisions/adrs-adr005/",
+"ADR005: 카탈로그 핵심 엔티티"
+],
+"/docs/architecture-decisions/adrs-adr006": [
+"/docs/architecture-decisions/adrs-adr006/",
+"ADR006: React.FC와 React.SFC를 피한다"
+],
+"/docs/architecture-decisions/adrs-adr007": [
+"/docs/architecture-decisions/adrs-adr007/",
+"ADR007: MSW로 HTTP 요청을 목(mock) 처리한다"
+],
+"/docs/architecture-decisions/adrs-adr008": [
+"/docs/architecture-decisions/adrs-adr008/",
+"ADR008: 기본 카탈로그 파일 이름"
+],
+"/docs/architecture-decisions/adrs-adr009": [
+"/docs/architecture-decisions/adrs-adr009/",
+"ADR009: 엔티티 참조"
+],
+"/docs/architecture-decisions/adrs-adr010": [
+"/docs/architecture-decisions/adrs-adr010/",
+"ADR010: Luxon 날짜 라이브러리 사용"
+],
+"/docs/architecture-decisions/adrs-adr011": [
+"/docs/architecture-decisions/adrs-adr011/",
+"ADR011: 플러그인 패키지 구조"
+],
+"/docs/architecture-decisions/adrs-adr012": [
+"/docs/architecture-decisions/adrs-adr012/",
+"ADR012: Luxon.toLocaleString과 날짜·시간 프리셋 사용"
+],
+"/docs/architecture-decisions/adrs-adr013": [
+"/docs/architecture-decisions/adrs-adr013/",
+"ADR013: [대체됨] HTTP fetch 라이브러리의 올바른 사용"
+],
+"/docs/architecture-decisions/adrs-adr014": [
+"/docs/architecture-decisions/adrs-adr014/",
+"ADR014: HTTP fetch 라이브러리의 올바른 사용"
+],
+"/docs/architecture-decisions/adrs-adr015": [
+"/docs/architecture-decisions/adrs-adr015/",
+"ADR015: 엘리먼트와 컴포넌트 옵션의 타입과 이름"
+],
+"/docs/architecture-decisions": [
+"/docs/architecture-decisions/",
+"아키텍처 결정 기록(ADR)"
+],
+"/docs/architecture-decisions/adrs-overview": [
+"/docs/architecture-decisions/",
+"아키텍처 결정 기록(ADR)"
+],
+"/docs/auth/add-auth-provider": [
+"/docs/auth/add-auth-provider/",
+"새 프로바이더 모듈 기여하기"
+],
+"/docs/auth/atlassian/provider": [
+"/docs/auth/atlassian/provider/",
+"Atlassian 인증 프로바이더"
+],
+"/docs/auth/auth0/provider": [
+"/docs/auth/auth0/provider/",
+"Auth0 인증 프로바이더"
+],
+"/docs/auth/autologout": [
+"/docs/auth/autologout/",
+"자동 로그아웃"
+],
+"/docs/auth/aws-alb/provider": [
+"/docs/auth/aws-alb/provider/",
+"AWS ALB 프록시 프로바이더"
+],
+"/docs/auth/bitbucket/provider": [
+"/docs/auth/bitbucket/provider/",
+"Bitbucket 인증 프로바이더"
+],
+"/docs/auth/bitbucketServer/provider": [
+"/docs/auth/bitbucketServer/provider/",
+"Bitbucket Server 인증 프로바이더"
+],
+"/docs/auth/cloudflare/provider": [
+"/docs/auth/cloudflare/provider/",
+"Cloudflare Access 프로바이더"
+],
+"/docs/auth/github/provider": [
+"/docs/auth/github/provider/",
+"GitHub 인증 프로바이더"
+],
+"/docs/auth/gitlab/provider": [
+"/docs/auth/gitlab/provider/",
+"GitLab 인증 프로바이더"
+],
+"/docs/auth/google/gcp-iap-auth": [
+"/docs/auth/google/gcp-iap-auth/",
+"Google Identity-Aware Proxy 프로바이더"
+],
+"/docs/auth/google/provider": [
+"/docs/auth/google/provider/",
+"Google 인증 프로바이더"
+],
+"/docs/auth/guest/provider": [
+"/docs/auth/guest/provider/",
+"게스트 인증 프로바이더"
+],
+"/docs/auth/identity-resolver": [
+"/docs/auth/identity-resolver/",
+"로그인 아이덴티티와 리졸버"
+],
+"/docs/auth/index--old": [
+"/docs/auth/index--old/",
+"Backstage의 인증"
+],
+"/docs/auth": [
+"/docs/auth/",
+"Backstage의 인증"
+],
+"/docs/auth/index": [
+"/docs/auth/",
+"Backstage의 인증"
+],
+"/docs/auth/keycloak/provider": [
+"/docs/auth/keycloak/provider/",
+"Keycloak 인증 프로바이더"
+],
+"/docs/auth/microsoft/easy-auth": [
+"/docs/auth/microsoft/easy-auth/",
+"Azure EasyAuth 프로바이더"
+],
+"/docs/auth/microsoft/provider": [
+"/docs/auth/microsoft/provider/",
+"Microsoft Azure 인증 프로바이더"
+],
+"/docs/auth/oauth": [
+"/docs/auth/oauth/",
+"OAuth와 OpenID Connect"
+],
+"/docs/auth/oauth2-proxy/provider": [
+"/docs/auth/oauth2-proxy/provider/",
+"OAuth 2 프록시 프로바이더"
+],
+"/docs/auth/offline-access": [
+"/docs/auth/offline-access/",
+"오프라인 접근"
+],
+"/docs/auth/oidc--old": [
+"/docs/auth/oidc--old/",
+"OIDC 프로바이더 처음부터 설정하기(기존 프론트엔드 시스템)"
+],
+"/docs/auth/oidc": [
+"/docs/auth/oidc/",
+"OIDC 프로바이더 처음부터 설정하기"
+],
+"/docs/auth/okta/provider": [
+"/docs/auth/okta/provider/",
+"Okta 인증 프로바이더"
+],
+"/docs/auth/onelogin/provider": [
+"/docs/auth/onelogin/provider/",
+"OneLogin 인증 프로바이더"
+],
+"/docs/auth/openshift/provider": [
+"/docs/auth/openshift/provider/",
+"OpenShift 인증 프로바이더"
+],
+"/docs/auth/service-to-service-auth": [
+"/docs/auth/service-to-service-auth/",
+"서비스 간 인증"
+],
+"/docs/auth/troubleshooting": [
+"/docs/auth/troubleshooting/",
+"인증 문제 해결"
+],
+"/docs/auth/vmware-cloud/provider": [
+"/docs/auth/vmware-cloud/provider/",
+"VMware Cloud 인증 프로바이더"
+],
+"/docs/backend-system/architecture/index": [
+"/docs/backend-system/architecture/",
+"백엔드 시스템 아키텍처"
+],
+"/docs/backend-system/architecture/backends": [
+"/docs/backend-system/architecture/backends/",
+"백엔드 인스턴스"
+],
+"/docs/backend-system/architecture/services": [
+"/docs/backend-system/architecture/services/",
+"백엔드 서비스"
+],
+"/docs/backend-system/architecture/plugins": [
+"/docs/backend-system/architecture/plugins/",
+"백엔드 플러그인"
+],
+"/docs/backend-system/architecture/extension-points": [
+"/docs/backend-system/architecture/extension-points/",
+"백엔드 플러그인 익스텐션 포인트"
+],
+"/docs/backend-system/architecture/modules": [
+"/docs/backend-system/architecture/modules/",
+"플러그인 모듈"
+],
+"/docs/backend-system/architecture/feature-loaders": [
+"/docs/backend-system/architecture/feature-loaders/",
+"백엔드 피처 로더"
+],
+"/docs/backend-system/architecture/naming-patterns": [
+"/docs/backend-system/architecture/naming-patterns/",
+"백엔드 시스템 명명 패턴"
+],
+"/docs/backend-system/building-backends/index": [
+"/docs/backend-system/building-backends/",
+"백엔드 만들기"
+],
+"/docs/backend-system/building-backends/migrating": [
+"/docs/backend-system/building-backends/migrating/",
+"백엔드를 새 백엔드 시스템으로 마이그레이션하기"
+],
+"/docs/backend-system/building-plugins-and-modules/index": [
+"/docs/backend-system/building-plugins-and-modules/",
+"백엔드 플러그인과 모듈 만들기"
+],
+"/docs/backend-system/building-plugins-and-modules/testing": [
+"/docs/backend-system/building-plugins-and-modules/testing/",
+"백엔드 플러그인과 모듈 테스트하기"
+],
+"/docs/backend-system/building-plugins-and-modules/migrating": [
+"/docs/backend-system/building-plugins-and-modules/migrating/",
+"백엔드 플러그인을 새 백엔드 시스템으로 마이그레이션하기"
+],
+"/docs/backend-system/core-services/index": [
+"/docs/backend-system/core-services/",
+"코어 백엔드 서비스 API"
+],
+"/docs/backend-system/core-services/actions-registry": [
+"/docs/backend-system/core-services/actions-registry/",
+"액션 레지스트리(알파)"
+],
+"/docs/backend-system/core-services/actions": [
+"/docs/backend-system/core-services/actions/",
+"액션(알파)"
+],
+"/docs/backend-system/core-services/auditor": [
+"/docs/backend-system/core-services/auditor/",
+"Auditor 서비스"
+],
+"/docs/backend-system/core-services/auth": [
+"/docs/backend-system/core-services/auth/",
+"Auth 서비스"
+],
+"/docs/backend-system/core-services/cache": [
+"/docs/backend-system/core-services/cache/",
+"Cache 서비스"
+],
+"/docs/backend-system/core-services/connections": [
+"/docs/backend-system/core-services/connections/",
+"커넥션(실험적 기능)"
+],
+"/docs/backend-system/core-services/connections/concepts": [
+"/docs/backend-system/core-services/connections/concepts/",
+"커넥션 개념"
+],
+"/docs/backend-system/core-services/connections/configuring-connections": [
+"/docs/backend-system/core-services/connections/configuring-connections/",
+"커넥션 설정과 관리"
+],
+"/docs/backend-system/core-services/connections/consuming-connections": [
+"/docs/backend-system/core-services/connections/consuming-connections/",
+"커넥션 소비하기"
+],
+"/docs/backend-system/core-services/connections/built-in-connection-types": [
+"/docs/backend-system/core-services/connections/built-in-connection-types/",
+"내장 커넥션 유형"
+],
+"/docs/backend-system/core-services/connections/creating-a-connection-type": [
+"/docs/backend-system/core-services/connections/creating-a-connection-type/",
+"커넥션 유형 만들기와 수정하기"
+],
+"/docs/backend-system/core-services/connections/types/argocd": [
+"/docs/backend-system/core-services/connections/types/argocd/",
+"Argo CD 커넥션"
+],
+"/docs/backend-system/core-services/connections/types/aws-codecommit": [
+"/docs/backend-system/core-services/connections/types/aws-codecommit/",
+"AWS CodeCommit 커넥션"
+],
+"/docs/backend-system/core-services/connections/types/aws-s3": [
+"/docs/backend-system/core-services/connections/types/aws-s3/",
+"AWS S3 커넥션"
+],
+"/docs/backend-system/core-services/connections/types/aws-connection": [
+"/docs/backend-system/core-services/connections/types/aws-connection/",
+"AWS 커넥션"
+],
+"/docs/backend-system/core-services/connections/types/azure-blob-storage": [
+"/docs/backend-system/core-services/connections/types/azure-blob-storage/",
+"Azure Blob Storage 커넥션"
+],
+"/docs/backend-system/core-services/connections/types/azure": [
+"/docs/backend-system/core-services/connections/types/azure/",
+"Azure DevOps 커넥션"
+],
+"/docs/backend-system/core-services/connections/types/bitbucket-cloud": [
+"/docs/backend-system/core-services/connections/types/bitbucket-cloud/",
+"Bitbucket Cloud 커넥션"
+],
+"/docs/backend-system/core-services/connections/types/bitbucket-server": [
+"/docs/backend-system/core-services/connections/types/bitbucket-server/",
+"Bitbucket Server 커넥션"
+],
+"/docs/backend-system/core-services/connections/types/datadog": [
+"/docs/backend-system/core-services/connections/types/datadog/",
+"Datadog 커넥션"
+],
+"/docs/backend-system/core-services/connections/types/gerrit": [
+"/docs/backend-system/core-services/connections/types/gerrit/",
+"Gerrit 커넥션"
+],
+"/docs/backend-system/core-services/connections/types/gitea": [
+"/docs/backend-system/core-services/connections/types/gitea/",
+"Gitea 커넥션"
+],
+"/docs/backend-system/core-services/connections/types/github": [
+"/docs/backend-system/core-services/connections/types/github/",
+"GitHub 커넥션"
+],
+"/docs/backend-system/core-services/connections/types/gitlab": [
+"/docs/backend-system/core-services/connections/types/gitlab/",
+"GitLab 커넥션"
+],
+"/docs/backend-system/core-services/connections/types/google-gcs": [
+"/docs/backend-system/core-services/connections/types/google-gcs/",
+"Google Cloud Storage 커넥션"
+],
+"/docs/backend-system/core-services/connections/types/grafana": [
+"/docs/backend-system/core-services/connections/types/grafana/",
+"Grafana 커넥션"
+],
+"/docs/backend-system/core-services/connections/types/harness": [
+"/docs/backend-system/core-services/connections/types/harness/",
+"Harness 커넥션"
+],
+"/docs/backend-system/core-services/connections/types/jenkins": [
+"/docs/backend-system/core-services/connections/types/jenkins/",
+"Jenkins 커넥션"
+],
+"/docs/backend-system/core-services/connections/types/jira": [
+"/docs/backend-system/core-services/connections/types/jira/",
+"Jira 커넥션"
+],
+"/docs/backend-system/core-services/connections/types/pagerduty": [
+"/docs/backend-system/core-services/connections/types/pagerduty/",
+"PagerDuty 커넥션"
+],
+"/docs/backend-system/core-services/connections/types/snyk": [
+"/docs/backend-system/core-services/connections/types/snyk/",
+"Snyk 커넥션"
+],
+"/docs/backend-system/core-services/connections/types/sonarqube": [
+"/docs/backend-system/core-services/connections/types/sonarqube/",
+"SonarQube 커넥션"
+],
+"/docs/backend-system/core-services/database": [
+"/docs/backend-system/core-services/database/",
+"데이터베이스 서비스"
+],
+"/docs/backend-system/core-services/discovery": [
+"/docs/backend-system/core-services/discovery/",
+"디스커버리 서비스"
+],
+"/docs/backend-system/core-services/http-auth": [
+"/docs/backend-system/core-services/http-auth/",
+"HTTP 인증 서비스"
+],
+"/docs/backend-system/core-services/http-router": [
+"/docs/backend-system/core-services/http-router/",
+"HTTP 라우터 서비스"
+],
+"/docs/backend-system/core-services/identity": [
+"/docs/backend-system/core-services/identity/",
+"아이덴티티 서비스"
+],
+"/docs/backend-system/core-services/lifecycle": [
+"/docs/backend-system/core-services/lifecycle/",
+"라이프사이클 서비스"
+],
+"/docs/backend-system/core-services/logger": [
+"/docs/backend-system/core-services/logger/",
+"로거 서비스"
+],
+"/docs/backend-system/core-services/metrics": [
+"/docs/backend-system/core-services/metrics/",
+"메트릭 서비스 (alpha)"
+],
+"/docs/backend-system/core-services/permissions": [
+"/docs/backend-system/core-services/permissions/",
+"권한 서비스"
+],
+"/docs/backend-system/core-services/permissions-registry": [
+"/docs/backend-system/core-services/permissions-registry/",
+"권한 레지스트리 서비스"
+],
+"/docs/backend-system/core-services/plugin-metadata": [
+"/docs/backend-system/core-services/plugin-metadata/",
+"플러그인 메타데이터 서비스"
+],
+"/docs/backend-system/core-services/root-config": [
+"/docs/backend-system/core-services/root-config/",
+"루트 설정 서비스"
+],
+"/docs/backend-system/core-services/root-health": [
+"/docs/backend-system/core-services/root-health/",
+"루트 헬스 서비스"
+],
+"/docs/backend-system/core-services/root-http-router": [
+"/docs/backend-system/core-services/root-http-router/",
+"루트 HTTP 라우터 서비스"
+],
+"/docs/backend-system/core-services/root-instance-metadata": [
+"/docs/backend-system/core-services/root-instance-metadata/",
+"루트 인스턴스 메타데이터 서비스"
+],
+"/docs/backend-system/core-services/root-lifecycle": [
+"/docs/backend-system/core-services/root-lifecycle/",
+"루트 라이프사이클 서비스"
+],
+"/docs/backend-system/core-services/root-logger": [
+"/docs/backend-system/core-services/root-logger/",
+"루트 로거 서비스"
+],
+"/docs/backend-system/core-services/scheduler": [
+"/docs/backend-system/core-services/scheduler/",
+"스케줄러 서비스"
+],
+"/docs/backend-system/core-services/token-manager": [
+"/docs/backend-system/core-services/token-manager/",
+"토큰 관리자 서비스"
+],
+"/docs/backend-system/core-services/tracing": [
+"/docs/backend-system/core-services/tracing/",
+"트레이싱 서비스(알파)"
+],
+"/docs/backend-system/core-services/url-reader": [
+"/docs/backend-system/core-services/url-reader/",
+"URL 리더"
+],
+"/docs/backend-system/core-services/user-info": [
+"/docs/backend-system/core-services/user-info/",
+"사용자 정보 서비스"
+],
+"/docs/backend-system": [
+"/docs/backend-system/",
+"백엔드 시스템"
+],
+"/docs/backend-system/index": [
+"/docs/backend-system/",
+"백엔드 시스템"
+],
+"/docs/common-libraries/errors": [
+"/docs/common-libraries/errors/",
+"오류 처리"
+],
+"/docs/common-libraries": [
+"/docs/common-libraries/",
+"공통 라이브러리"
+],
+"/docs/common-libraries/index": [
+"/docs/common-libraries/",
+"공통 라이브러리"
+],
+"/docs/conf/defining": [
+"/docs/conf/defining/",
+"플러그인 설정 정의하기"
+],
+"/docs/conf": [
+"/docs/conf/",
+"Backstage의 정적 설정"
+],
+"/docs/conf/index": [
+"/docs/conf/",
+"Backstage의 정적 설정"
+],
+"/docs/conf/reading": [
+"/docs/conf/reading/",
+"Backstage 설정 읽기"
+],
+"/docs/conf/user-interface/icons--old": [
+"/docs/conf/user-interface/icons--old/",
+"아이콘 사용자 정의하기(기존 프론트엔드 시스템)"
+],
+"/docs/conf/user-interface/icons": [
+"/docs/conf/user-interface/icons/",
+"아이콘 사용자 정의하기"
+],
+"/docs/conf/user-interface": [
+"/docs/conf/user-interface/",
+"앱 UI 사용자 정의"
+],
+"/docs/conf/user-interface/index": [
+"/docs/conf/user-interface/",
+"앱 UI 사용자 정의"
+],
+"/docs/conf/user-interface/logo": [
+"/docs/conf/user-interface/logo/",
+"로고 사용자 정의"
+],
+"/docs/conf/user-interface/sidebar": [
+"/docs/conf/user-interface/sidebar/",
+"사이드바 사용자 정의"
+],
+"/docs/conf/writing": [
+"/docs/conf/writing/",
+"Backstage 설정 파일 작성"
+],
+"/docs/contribute/doc-style-guide": [
+"/docs/contribute/doc-style-guide/",
+"문서 스타일 가이드"
+],
+"/docs/contribute/getting-involved": [
+"/docs/contribute/getting-involved/",
+"참여하기"
+],
+"/docs/contribute": [
+"/docs/contribute/",
+"기여자"
+],
+"/docs/contribute/index": [
+"/docs/contribute/",
+"기여자"
+],
+"/docs/contribute/project-structure": [
+"/docs/contribute/project-structure/",
+"Backstage 프로젝트 구조"
+],
+"/docs/deployment/docker": [
+"/docs/deployment/docker/",
+"Docker 이미지 빌드"
+],
+"/docs/deployment": [
+"/docs/deployment/",
+"Backstage 배포"
+],
+"/docs/deployment/index": [
+"/docs/deployment/",
+"Backstage 배포"
+],
+"/docs/deployment/k8s": [
+"/docs/deployment/k8s/",
+"쿠버네티스로 배포"
+],
+"/docs/deployment/scaling": [
+"/docs/deployment/scaling/",
+"Backstage 배포 스케일링"
+],
+"/docs/dls/component-design-guidelines": [
+"/docs/dls/component-design-guidelines/",
+"컴포넌트 디자인 가이드라인"
+],
+"/docs/dls/contributing-to-storybook": [
+"/docs/dls/contributing-to-storybook/",
+"Storybook에 기여하기"
+],
+"/docs/dls/design": [
+"/docs/dls/design/",
+"디자인"
+],
+"/docs/dls/figma": [
+"/docs/dls/figma/",
+"Figma"
+],
+"/docs/faq": [
+"/docs/faq/",
+"개요"
+],
+"/docs/faq/index": [
+"/docs/faq/",
+"개요"
+],
+"/docs/faq/product": [
+"/docs/faq/product/",
+"비기술 FAQ"
+],
+"/docs/faq/technical": [
+"/docs/faq/technical/",
+"기술 FAQ"
+],
+"/docs/features/kubernetes/audit-events": [
+"/docs/features/kubernetes/audit-events/",
+"감사 이벤트"
+],
+"/docs/features/kubernetes/authentication": [
+"/docs/features/kubernetes/authentication/",
+"쿠버네티스 인증"
+],
+"/docs/features/kubernetes/authentication-strategies": [
+"/docs/features/kubernetes/authentication-strategies/",
+"쿠버네티스 인증 전략"
+],
+"/docs/features/kubernetes/configuration": [
+"/docs/features/kubernetes/configuration/",
+"Kubernetes 통합 설정"
+],
+"/docs/features/kubernetes": [
+"/docs/features/kubernetes/",
+"Kubernetes 개요"
+],
+"/docs/features/kubernetes/overview": [
+"/docs/features/kubernetes/",
+"Kubernetes 개요"
+],
+"/docs/features/kubernetes/installation": [
+"/docs/features/kubernetes/installation/",
+"설치"
+],
+"/docs/features/kubernetes/permissions": [
+"/docs/features/kubernetes/permissions/",
+"권한"
+],
+"/docs/features/kubernetes/proxy": [
+"/docs/features/kubernetes/proxy/",
+"Kubernetes 백엔드 프록시 엔드포인트"
+],
+"/docs/features/kubernetes/troubleshooting": [
+"/docs/features/kubernetes/troubleshooting/",
+"Kubernetes 문제 해결"
+],
+"/docs/features/kubernetes/watch": [
+"/docs/features/kubernetes/watch/",
+"쿠버네티스 리소스 감시하기"
+],
+"/docs/features/search": [
+"/docs/features/search/",
+"Backstage 검색"
+],
+"/docs/features/search/search-overview": [
+"/docs/features/search/",
+"Backstage 검색"
+],
+"/docs/features/search/architecture": [
+"/docs/features/search/architecture/",
+"검색 아키텍처"
+],
+"/docs/features/search/collators": [
+"/docs/features/search/collators/",
+"콜레이터"
+],
+"/docs/features/search/concepts": [
+"/docs/features/search/concepts/",
+"검색 개념"
+],
+"/docs/features/search/custom-collators": [
+"/docs/features/search/custom-collators/",
+"사용자 정의 콜레이터 작성하기"
+],
+"/docs/features/search/declarative-integration": [
+"/docs/features/search/declarative-integration/",
+"선언적 통합 검색 플러그인"
+],
+"/docs/features/search/search-getting-started--old": [
+"/docs/features/search/search-getting-started--old/",
+"검색 시작하기(기존 프론트엔드 시스템)"
+],
+"/docs/features/search/getting-started": [
+"/docs/features/search/getting-started/",
+"검색 시작하기"
+],
+"/docs/features/search/search-how-to-guides--old": [
+"/docs/features/search/search-how-to-guides--old/",
+"검색 how-to 가이드(기존 프론트엔드 시스템)"
+],
+"/docs/features/search/how-to-guides": [
+"/docs/features/search/how-to-guides/",
+"검색 how-to 가이드"
+],
+"/docs/features/search/search-engines": [
+"/docs/features/search/search-engines/",
+"검색 엔진"
+],
+"/docs/features/software-catalog/software-catalog-api": [
+"/docs/features/software-catalog/software-catalog-api/",
+"API"
+],
+"/docs/features/software-catalog/audit-events": [
+"/docs/features/software-catalog/audit-events/",
+"감사 이벤트"
+],
+"/docs/features/software-catalog/catalog-customization--old": [
+"/docs/features/software-catalog/catalog-customization--old/",
+"카탈로그 사용자 정의(기존 프론트엔드 시스템)"
+],
+"/docs/features/software-catalog/catalog-customization": [
+"/docs/features/software-catalog/catalog-customization/",
+"카탈로그 사용자 정의"
+],
+"/docs/features/software-catalog/catalog-model-layers": [
+"/docs/features/software-catalog/catalog-model-layers/",
+"카탈로그 모델 레이어"
+],
+"/docs/features/software-catalog/configuration": [
+"/docs/features/software-catalog/configuration/",
+"카탈로그 설정"
+],
+"/docs/features/software-catalog/creating-the-catalog-graph": [
+"/docs/features/software-catalog/creating-the-catalog-graph/",
+"카탈로그 그래프 만들기"
+],
+"/docs/features/software-catalog/descriptor-format": [
+"/docs/features/software-catalog/descriptor-format/",
+"카탈로그 엔티티의 디스크립터 형식"
+],
+"/docs/features/software-catalog/entity-presentation": [
+"/docs/features/software-catalog/entity-presentation/",
+"엔티티 표시"
+],
+"/docs/features/software-catalog/extending-the-model--old": [
+"/docs/features/software-catalog/extending-the-model--old/",
+"모델 확장"
+],
+"/docs/features/software-catalog/extending-the-model": [
+"/docs/features/software-catalog/extending-the-model/",
+"모델 확장하기"
+],
+"/docs/features/software-catalog/external-integrations/entity-providers": [
+"/docs/features/software-catalog/external-integrations/entity-providers/",
+"사용자 정의 엔티티 프로바이더"
+],
+"/docs/features/software-catalog/external-integrations/incremental-entity-providers": [
+"/docs/features/software-catalog/external-integrations/incremental-entity-providers/",
+"증분 엔티티 프로바이더"
+],
+"/docs/features/software-catalog/external-integrations": [
+"/docs/features/software-catalog/external-integrations/",
+"외부 통합"
+],
+"/docs/features/software-catalog/external-integrations/index": [
+"/docs/features/software-catalog/external-integrations/",
+"외부 통합"
+],
+"/docs/features/software-catalog/external-integrations/processors": [
+"/docs/features/software-catalog/external-integrations/processors/",
+"사용자 정의 프로세서"
+],
+"/docs/features/software-catalog/faq": [
+"/docs/features/software-catalog/faq/",
+"카탈로그 FAQ"
+],
+"/docs/features/software-catalog": [
+"/docs/features/software-catalog/",
+"Backstage 소프트웨어 카탈로그"
+],
+"/docs/features/software-catalog/software-catalog-overview": [
+"/docs/features/software-catalog/",
+"Backstage 소프트웨어 카탈로그"
+],
+"/docs/features/software-catalog/life-of-an-entity": [
+"/docs/features/software-catalog/life-of-an-entity/",
+"엔티티의 일생"
+],
+"/docs/features/software-catalog/references": [
+"/docs/features/software-catalog/references/",
+"엔티티 참조"
+],
+"/docs/features/software-catalog/system-model": [
+"/docs/features/software-catalog/system-model/",
+"시스템 모델"
+],
+"/docs/features/software-catalog/unprocessed-entities": [
+"/docs/features/software-catalog/unprocessed-entities/",
+"처리되지 않은 엔티티"
+],
+"/docs/features/software-catalog/well-known-annotations": [
+"/docs/features/software-catalog/well-known-annotations/",
+"카탈로그 엔티티의 잘 알려진 어노테이션"
+],
+"/docs/features/software-catalog/well-known-relations": [
+"/docs/features/software-catalog/well-known-relations/",
+"카탈로그 엔티티 사이의 잘 알려진 관계"
+],
+"/docs/features/software-catalog/well-known-statuses": [
+"/docs/features/software-catalog/well-known-statuses/",
+"카탈로그 엔티티의 잘 알려진 상태 필드"
+],
+"/docs/features/software-templates/adding-templates": [
+"/docs/features/software-templates/adding-templates/",
+"직접 만든 템플릿 추가하기"
+],
+"/docs/features/software-templates/audit-events": [
+"/docs/features/software-templates/audit-events/",
+"감사 이벤트"
+],
+"/docs/features/software-templates/authorizing-scaffolder-template-details": [
+"/docs/features/software-templates/authorizing-scaffolder-template-details/",
+"스캐폴더 태스크, 파라미터, 단계, 액션 인가하기"
+],
+"/docs/features/software-templates/builtin-actions": [
+"/docs/features/software-templates/builtin-actions/",
+"내장 액션"
+],
+"/docs/features/software-templates/configuration": [
+"/docs/features/software-templates/configuration/",
+"소프트웨어 템플릿 설정"
+],
+"/docs/features/software-templates/dry-run-testing": [
+"/docs/features/software-templates/dry-run-testing/",
+"드라이 런 테스트"
+],
+"/docs/features/software-templates/experimental": [
+"/docs/features/software-templates/experimental/",
+"실험적 기능"
+],
+"/docs/features/software-templates": [
+"/docs/features/software-templates/",
+"Backstage 소프트웨어 템플릿"
+],
+"/docs/features/software-templates/software-templates-index": [
+"/docs/features/software-templates/",
+"Backstage 소프트웨어 템플릿"
+],
+"/docs/features/software-templates/input-examples": [
+"/docs/features/software-templates/input-examples/",
+"입력 예제"
+],
+"/docs/features/software-templates/templating-extensions": [
+"/docs/features/software-templates/templating-extensions/",
+"템플릿 익스텐션"
+],
+"/docs/features/software-templates/ui-options-examples": [
+"/docs/features/software-templates/ui-options-examples/",
+"ui:options 예제"
+],
+"/docs/features/software-templates/writing-custom-actions": [
+"/docs/features/software-templates/writing-custom-actions/",
+"사용자 정의 액션 작성"
+],
+"/docs/features/software-templates/writing-custom-field-extensions--old": [
+"/docs/features/software-templates/writing-custom-field-extensions--old/",
+"사용자 정의 필드 익스텐션 작성(기존 프론트엔드 시스템)"
+],
+"/docs/features/software-templates/writing-custom-field-extensions": [
+"/docs/features/software-templates/writing-custom-field-extensions/",
+"사용자 정의 필드 익스텐션 작성"
+],
+"/docs/features/software-templates/writing-custom-step-layouts--old": [
+"/docs/features/software-templates/writing-custom-step-layouts--old/",
+"사용자 정의 단계 레이아웃 작성(기존 프론트엔드 시스템)"
+],
+"/docs/features/software-templates/writing-custom-step-layouts": [
+"/docs/features/software-templates/writing-custom-step-layouts/",
+"사용자 정의 단계 레이아웃 작성"
+],
+"/docs/features/software-templates/writing-templates": [
+"/docs/features/software-templates/writing-templates/",
+"템플릿 작성하기"
+],
+"/docs/features/software-templates/writing-tests-for-actions": [
+"/docs/features/software-templates/writing-tests-for-actions/",
+"사용자 정의 액션 단위 테스트"
+],
+"/docs/features/techdocs/faqs": [
+"/docs/features/techdocs/faqs/",
+"TechDocs 자주 묻는 질문"
+],
+"/docs/features/techdocs": [
+"/docs/features/techdocs/",
+"TechDocs 문서"
+],
+"/docs/features/techdocs/techdocs-overview": [
+"/docs/features/techdocs/",
+"TechDocs 문서"
+],
+"/docs/features/techdocs/addons--old": [
+"/docs/features/techdocs/addons--old/",
+"TechDocs 애드온"
+],
+"/docs/features/techdocs/addons": [
+"/docs/features/techdocs/addons/",
+"TechDocs 애드온"
+],
+"/docs/features/techdocs/architecture": [
+"/docs/features/techdocs/architecture/",
+"TechDocs 아키텍처"
+],
+"/docs/features/techdocs/cli": [
+"/docs/features/techdocs/cli/",
+"TechDocs CLI"
+],
+"/docs/features/techdocs/concepts": [
+"/docs/features/techdocs/concepts/",
+"개념"
+],
+"/docs/features/techdocs/configuration": [
+"/docs/features/techdocs/configuration/",
+"TechDocs 설정 옵션"
+],
+"/docs/features/techdocs/configuring-ci-cd": [
+"/docs/features/techdocs/configuring-ci-cd/",
+"TechDocs 사이트를 생성하고 게시하도록 CI/CD 설정하기"
+],
+"/docs/features/techdocs/creating-and-publishing": [
+"/docs/features/techdocs/creating-and-publishing/",
+"문서 만들고 게시하기"
+],
+"/docs/features/techdocs/engines-zensical": [
+"/docs/features/techdocs/engines-zensical/",
+"Zensical 엔진"
+],
+"/docs/features/techdocs/engines": [
+"/docs/features/techdocs/engines/",
+"문서 엔진"
+],
+"/docs/features/techdocs/extensions": [
+"/docs/features/techdocs/extensions/",
+"TechDocs 백엔드 익스텐션"
+],
+"/docs/features/techdocs/techdocs-getting-started--old": [
+"/docs/features/techdocs/techdocs-getting-started--old/",
+"시작하기(기존 프론트엔드 시스템)"
+],
+"/docs/features/techdocs/getting-started": [
+"/docs/features/techdocs/getting-started/",
+"시작하기"
+],
+"/docs/features/techdocs/techdocs-how-to-guides--old": [
+"/docs/features/techdocs/techdocs-how-to-guides--old/",
+"TechDocs 사용 방법 가이드 (기존 프론트엔드 시스템)"
+],
+"/docs/features/techdocs/how-to-guides": [
+"/docs/features/techdocs/how-to-guides/",
+"TechDocs 사용 방법 가이드"
+],
+"/docs/features/techdocs/troubleshooting": [
+"/docs/features/techdocs/troubleshooting/",
+"TechDocs 문제 해결"
+],
+"/docs/features/techdocs/using-cloud-storage": [
+"/docs/features/techdocs/using-cloud-storage/",
+"TechDocs 생성 파일에 클라우드 스토리지 사용하기"
+],
+"/docs/frontend-system/architecture/index": [
+"/docs/frontend-system/architecture/",
+"프론트엔드 시스템 아키텍처"
+],
+"/docs/frontend-system/architecture/app": [
+"/docs/frontend-system/architecture/app/",
+"앱 인스턴스"
+],
+"/docs/frontend-system/architecture/plugins": [
+"/docs/frontend-system/architecture/plugins/",
+"프론트엔드 플러그인"
+],
+"/docs/frontend-system/architecture/extensions": [
+"/docs/frontend-system/architecture/extensions/",
+"프론트엔드 익스텐션"
+],
+"/docs/frontend-system/architecture/extension-blueprints": [
+"/docs/frontend-system/architecture/extension-blueprints/",
+"프론트엔드 익스텐션 블루프린트"
+],
+"/docs/frontend-system/architecture/extension-overrides": [
+"/docs/frontend-system/architecture/extension-overrides/",
+"프론트엔드 익스텐션 오버라이드"
+],
+"/docs/frontend-system/architecture/sharing-extensions": [
+"/docs/frontend-system/architecture/sharing-extensions/",
+"여러 위치에서 익스텐션 공유하기"
+],
+"/docs/frontend-system/architecture/references": [
+"/docs/frontend-system/architecture/references/",
+"값 참조"
+],
+"/docs/frontend-system/architecture/utility-apis": [
+"/docs/frontend-system/architecture/utility-apis/",
+"유틸리티 API"
+],
+"/docs/frontend-system/architecture/routes": [
+"/docs/frontend-system/architecture/routes/",
+"프론트엔드 라우트"
+],
+"/docs/frontend-system/architecture/app-history": [
+"/docs/frontend-system/architecture/app-history/",
+"앱 히스토리와 프레임워크 라우팅"
+],
+"/docs/frontend-system/architecture/naming-patterns": [
+"/docs/frontend-system/architecture/naming-patterns/",
+"프론트엔드 시스템 이름 짓기 패턴"
+],
+"/docs/frontend-system/architecture/migrations": [
+"/docs/frontend-system/architecture/migrations/",
+"프론트엔드 시스템 변경 이력"
+],
+"/docs/frontend-system/building-apps/index": [
+"/docs/frontend-system/building-apps/",
+"프론트엔드 앱 만들기"
+],
+"/docs/frontend-system/building-apps/configuring-extensions": [
+"/docs/frontend-system/building-apps/configuring-extensions/",
+"앱에서 익스텐션 설정하기"
+],
+"/docs/frontend-system/building-apps/built-in-extensions": [
+"/docs/frontend-system/building-apps/built-in-extensions/",
+"앱 내장 익스텐션"
+],
+"/docs/frontend-system/building-apps/installing-plugins": [
+"/docs/frontend-system/building-apps/installing-plugins/",
+"플러그인 설치"
+],
+"/docs/frontend-system/building-apps/plugin-conversion": [
+"/docs/frontend-system/building-apps/plugin-conversion/",
+"기존 시스템의 서드파티 플러그인 변환"
+],
+"/docs/frontend-system/building-apps/module-federation": [
+"/docs/frontend-system/building-apps/module-federation/",
+"모듈 페더레이션"
+],
+"/docs/frontend-system/building-apps/migrating": [
+"/docs/frontend-system/building-apps/migrating/",
+"앱 마이그레이션"
+],
+"/docs/frontend-system/building-apps/app-visualizer": [
+"/docs/frontend-system/building-apps/app-visualizer/",
+"앱 시각화 도구"
+],
+"/docs/frontend-system/building-plugins/index": [
+"/docs/frontend-system/building-plugins/",
+"프론트엔드 플러그인 만들기"
+],
+"/docs/frontend-system/building-plugins/testing": [
+"/docs/frontend-system/building-plugins/testing/",
+"프론트엔드 플러그인 테스트"
+],
+"/docs/frontend-system/building-plugins/common-extension-blueprints": [
+"/docs/frontend-system/building-plugins/common-extension-blueprints/",
+"자주 쓰는 익스텐션 블루프린트"
+],
+"/docs/frontend-system/building-plugins/built-in-data-refs": [
+"/docs/frontend-system/building-plugins/built-in-data-refs/",
+"내장 데이터 참조"
+],
+"/docs/frontend-system/building-plugins/migrating": [
+"/docs/frontend-system/building-plugins/migrating/",
+"플러그인 마이그레이션"
+],
+"/docs/frontend-system/building-plugins/swappable-components": [
+"/docs/frontend-system/building-plugins/swappable-components/",
+"교체 가능 컴포넌트"
+],
+"/docs/frontend-system/building-plugins/internationalization": [
+"/docs/frontend-system/building-plugins/internationalization/",
+"국제화"
+],
+"/docs/frontend-system/building-plugins/analytics": [
+"/docs/frontend-system/building-plugins/analytics/",
+"플러그인 분석(analytics)"
+],
+"/docs/frontend-system/building-plugins/feature-flags": [
+"/docs/frontend-system/building-plugins/feature-flags/",
+"기능 플래그"
+],
+"/docs/frontend-system/building-plugins/page-routers": [
+"/docs/frontend-system/building-plugins/page-routers/",
+"페이지에 라우터 선택하기"
+],
+"/docs/frontend-system": [
+"/docs/frontend-system/",
+"프론트엔드 시스템"
+],
+"/docs/frontend-system/index": [
+"/docs/frontend-system/",
+"프론트엔드 시스템"
+],
+"/docs/frontend-system/utility-apis/index": [
+"/docs/frontend-system/utility-apis/",
+"유틸리티 API"
+],
+"/docs/frontend-system/utility-apis/creating": [
+"/docs/frontend-system/utility-apis/creating/",
+"유틸리티 API 만들기"
+],
+"/docs/frontend-system/utility-apis/consuming": [
+"/docs/frontend-system/utility-apis/consuming/",
+"유틸리티 API 사용하기"
+],
+"/docs/frontend-system/utility-apis/configuring": [
+"/docs/frontend-system/utility-apis/configuring/",
+"유틸리티 API 설정하기"
+],
+"/docs/frontend-system/utility-apis/testing": [
+"/docs/frontend-system/utility-apis/testing/",
+"유틸리티 API로 테스트하기"
+],
+"/docs/getting-started/ci": [
+"/docs/getting-started/ci/",
+"CI 설정하기"
+],
+"/docs/getting-started/config/authentication--old": [
+"/docs/getting-started/config/authentication--old/",
+"인증"
+],
+"/docs/getting-started/config/authentication": [
+"/docs/getting-started/config/authentication/",
+"인증"
+],
+"/docs/getting-started/config/database": [
+"/docs/getting-started/config/database/",
+"데이터베이스"
+],
+"/docs/getting-started/configure-app-with-plugins--old": [
+"/docs/getting-started/configure-app-with-plugins--old/",
+"플러그인으로 앱 설정하기(기존 프론트엔드 시스템)"
+],
+"/docs/getting-started/configure-app-with-plugins": [
+"/docs/getting-started/configure-app-with-plugins/",
+"플러그인으로 앱 설정하기"
+],
+"/docs/getting-started/create-a-component": [
+"/docs/getting-started/create-a-component/",
+"컴포넌트 만들기"
+],
+"/docs/getting-started/filter-catalog": [
+"/docs/getting-started/filter-catalog/",
+"카탈로그 필터링"
+],
+"/docs/getting-started/homepage--old": [
+"/docs/getting-started/homepage--old/",
+"Backstage 홈페이지 설정과 사용자 정의 (기존 프론트엔드 시스템)"
+],
+"/docs/getting-started/homepage": [
+"/docs/getting-started/homepage/",
+"Backstage 홈페이지 설정과 사용자 정의"
+],
+"/docs/getting-started": [
+"/docs/getting-started/",
+"독립 실행형 설치"
+],
+"/docs/getting-started/index": [
+"/docs/getting-started/",
+"독립 실행형 설치"
+],
+"/docs/getting-started/keeping-backstage-updated": [
+"/docs/getting-started/keeping-backstage-updated/",
+"Backstage 최신 상태로 유지하기"
+],
+"/docs/getting-started/logging-in": [
+"/docs/getting-started/logging-in/",
+"Backstage에 로그인하기"
+],
+"/docs/getting-started/register-a-component": [
+"/docs/getting-started/register-a-component/",
+"컴포넌트 등록하기"
+],
+"/docs/getting-started/unregister-delete-component": [
+"/docs/getting-started/unregister-delete-component/",
+"컴포넌트 등록 해제와 삭제"
+],
+"/docs/getting-started/update-a-component": [
+"/docs/getting-started/update-a-component/",
+"컴포넌트 수정하기"
+],
+"/docs/getting-started/view-what-you-own": [
+"/docs/getting-started/view-what-you-own/",
+"내가 소유한 항목 보기"
+],
+"/docs/getting-started/viewing-catalog": [
+"/docs/getting-started/viewing-catalog/",
+"카탈로그 보기"
+],
+"/docs/getting-started/viewing-entity-relationships": [
+"/docs/getting-started/viewing-entity-relationships/",
+"엔티티 관계 보기"
+],
+"/docs/golden-path/adoption/define-the-problem": [
+"/docs/golden-path/adoption/define-the-problem/",
+"문제 정의하기"
+],
+"/docs/golden-path/adoption/setting-up-a-poc": [
+"/docs/golden-path/adoption/setting-up-a-poc/",
+"범위를 좁힌 PoC 만들기"
+],
+"/docs/golden-path/adoption/first-stakeholder-feedback": [
+"/docs/golden-path/adoption/first-stakeholder-feedback/",
+"PoC 평가하기"
+],
+"/docs/golden-path/adoption/leadership-buy-in": [
+"/docs/golden-path/adoption/leadership-buy-in/",
+"리더십의 투자 확보하기"
+],
+"/docs/golden-path/adoption/customize-your-instance": [
+"/docs/golden-path/adoption/customize-your-instance/",
+"PoC를 공유 파일럿으로 발전시키기"
+],
+"/docs/golden-path/adoption/preparing-for-ga": [
+"/docs/golden-path/adoption/preparing-for-ga/",
+"정식 출시 준비하기"
+],
+"/docs/golden-path/adoption/operate-after-launch": [
+"/docs/golden-path/adoption/operate-after-launch/",
+"출시 후 운영하기"
+],
+"/docs/golden-path/adoption/plugin-ownership": [
+"/docs/golden-path/adoption/plugin-ownership/",
+"소유권과 기여 관리하기"
+],
+"/docs/golden-path/adoption/full-catalog": [
+"/docs/golden-path/adoption/full-catalog/",
+"카탈로그 범위 확장하기"
+],
+"/docs/golden-path/create-app/npx-create-app": [
+"/docs/golden-path/create-app/npx-create-app/",
+"스캐폴딩"
+],
+"/docs/golden-path/create-app/local-development": [
+"/docs/golden-path/create-app/local-development/",
+"앱을 로컬에서 실행하기"
+],
+"/docs/golden-path/create-app/explore-app": [
+"/docs/golden-path/create-app/explore-app/",
+"포털 둘러보기"
+],
+"/docs/golden-path/create-app/understand-project": [
+"/docs/golden-path/create-app/understand-project/",
+"프로젝트 이해하기"
+],
+"/docs/golden-path/create-app": [
+"/docs/golden-path/create-app/",
+"Backstage 앱 만들기"
+],
+"/docs/golden-path/create-app/index": [
+"/docs/golden-path/create-app/",
+"Backstage 앱 만들기"
+],
+"/docs/golden-path/create-app/meta": [
+"/docs/golden-path/create-app/meta/",
+"메타"
+],
+"/docs/golden-path/deployment/docker": [
+"/docs/golden-path/deployment/docker/",
+"Docker 이미지 빌드"
+],
+"/docs/golden-path/deployment/database": [
+"/docs/golden-path/deployment/database/",
+"프로덕션 데이터베이스 설정"
+],
+"/docs/golden-path/deployment/authentication": [
+"/docs/golden-path/deployment/authentication/",
+"인증 설정"
+],
+"/docs/golden-path/deployment/deploying": [
+"/docs/golden-path/deployment/deploying/",
+"프로덕션에 배포하기"
+],
+"/docs/golden-path/deployment/config-first": [
+"/docs/golden-path/deployment/config-first/",
+"설정 우선 개발"
+],
+"/docs/golden-path/deployment/monitoring": [
+"/docs/golden-path/deployment/monitoring/",
+"배포 모니터링"
+],
+"/docs/golden-path/deployment/scaling": [
+"/docs/golden-path/deployment/scaling/",
+"배포 확장"
+],
+"/docs/golden-path/deployment": [
+"/docs/golden-path/deployment/",
+"Backstage를 프로덕션에 배포하기"
+],
+"/docs/golden-path/deployment/index": [
+"/docs/golden-path/deployment/",
+"Backstage를 프로덕션에 배포하기"
+],
+"/docs/golden-path/plugins/backend/first-steps": [
+"/docs/golden-path/plugins/backend/first-steps/",
+"새 플러그인 스캐폴딩"
+],
+"/docs/golden-path/plugins/backend/poking-around": [
+"/docs/golden-path/plugins/backend/poking-around/",
+"둘러보기"
+],
+"/docs/golden-path/plugins/backend/persistence": [
+"/docs/golden-path/plugins/backend/persistence/",
+"할 일 영속화하기"
+],
+"/docs/golden-path/plugins/backend/reading-from-source": [
+"/docs/golden-path/plugins/backend/reading-from-source/",
+"Git에서 추적하는 할 일"
+],
+"/docs/golden-path/plugins/backend/testing": [
+"/docs/golden-path/plugins/backend/testing/",
+"테스트"
+],
+"/docs/golden-path/plugins/backend/recap": [
+"/docs/golden-path/plugins/backend/recap/",
+"요약"
+],
+"/docs/golden-path/plugins/conclusion": [
+"/docs/golden-path/plugins/conclusion/",
+"마치며 및 다음 단계"
+],
+"/docs/golden-path/plugins/frontend/first-steps": [
+"/docs/golden-path/plugins/frontend/first-steps/",
+"새 플러그인 스캐폴딩"
+],
+"/docs/golden-path/plugins/frontend/poking-around": [
+"/docs/golden-path/plugins/frontend/poking-around/",
+"둘러보기"
+],
+"/docs/golden-path/plugins/frontend/dynamic-config": [
+"/docs/golden-path/plugins/frontend/dynamic-config/",
+"동적 설정"
+],
+"/docs/golden-path/plugins/frontend/http-client": [
+"/docs/golden-path/plugins/frontend/http-client/",
+"HTTP 클라이언트"
+],
+"/docs/golden-path/plugins/frontend/testing": [
+"/docs/golden-path/plugins/frontend/testing/",
+"테스트"
+],
+"/docs/golden-path/plugins": [
+"/docs/golden-path/plugins/",
+"Backstage 플러그인"
+],
+"/docs/golden-path/plugins/index": [
+"/docs/golden-path/plugins/",
+"Backstage 플러그인"
+],
+"/docs/golden-path/plugins/integrations/catalog": [
+"/docs/golden-path/plugins/integrations/catalog/",
+"카탈로그와 통합하기"
+],
+"/docs/golden-path/plugins/integrations/permissions": [
+"/docs/golden-path/plugins/integrations/permissions/",
+"권한 프레임워크와 통합"
+],
+"/docs/golden-path/plugins/integrations/search": [
+"/docs/golden-path/plugins/integrations/search/",
+"검색과 통합"
+],
+"/docs/golden-path/plugins/integrations/notifications": [
+"/docs/golden-path/plugins/integrations/notifications/",
+"알림과 통합"
+],
+"/docs/golden-path/plugins/integrations/scaffolder": [
+"/docs/golden-path/plugins/integrations/scaffolder/",
+"소프트웨어 템플릿으로 TODO 만들기"
+],
+"/docs/golden-path/plugins/integrations/actions-mcp": [
+"/docs/golden-path/plugins/integrations/actions-mcp/",
+"MCP로 플러그인 액션 노출"
+],
+"/docs/integrations/aws-codecommit/locations": [
+"/docs/integrations/aws-codecommit/locations/",
+"Amazon Web Services CodeCommit 로케이션"
+],
+"/docs/integrations/aws-s3/discovery": [
+"/docs/integrations/aws-s3/discovery/",
+"AWS S3 디스커버리"
+],
+"/docs/integrations/aws-s3/locations": [
+"/docs/integrations/aws-s3/locations/",
+"Amazon Web Services S3 로케이션"
+],
+"/docs/integrations/azure-blobStorage/discovery": [
+"/docs/integrations/azure-blobStorage/discovery/",
+"Azure Blob Storage 디스커버리"
+],
+"/docs/integrations/azure-blobStorage/locations": [
+"/docs/integrations/azure-blobStorage/locations/",
+"Azure Blob Storage 계정 로케이션"
+],
+"/docs/integrations/azure/discovery": [
+"/docs/integrations/azure/discovery/",
+"Azure DevOps 디스커버리"
+],
+"/docs/integrations/azure/locations": [
+"/docs/integrations/azure/locations/",
+"Azure DevOps 로케이션"
+],
+"/docs/integrations/azure/org": [
+"/docs/integrations/azure/org/",
+"Microsoft Entra 테넌트 데이터"
+],
+"/docs/integrations/bitbucketCloud/discovery": [
+"/docs/integrations/bitbucketCloud/discovery/",
+"Bitbucket Cloud 디스커버리"
+],
+"/docs/integrations/bitbucketCloud/locations": [
+"/docs/integrations/bitbucketCloud/locations/",
+"Bitbucket Cloud 로케이션"
+],
+"/docs/integrations/bitbucketServer/discovery": [
+"/docs/integrations/bitbucketServer/discovery/",
+"Bitbucket Server 디스커버리"
+],
+"/docs/integrations/bitbucketServer/locations": [
+"/docs/integrations/bitbucketServer/locations/",
+"Bitbucket Server 로케이션"
+],
+"/docs/integrations/datadog-rum/installation": [
+"/docs/integrations/datadog-rum/installation/",
+"Datadog RUM 설치"
+],
+"/docs/integrations/gerrit/discovery": [
+"/docs/integrations/gerrit/discovery/",
+"Gerrit 디스커버리"
+],
+"/docs/integrations/gerrit/locations": [
+"/docs/integrations/gerrit/locations/",
+"Gerrit 로케이션"
+],
+"/docs/integrations/gitea/discovery": [
+"/docs/integrations/gitea/discovery/",
+"Gitea 디스커버리"
+],
+"/docs/integrations/gitea/locations": [
+"/docs/integrations/gitea/locations/",
+"Gitea 로케이션"
+],
+"/docs/integrations/github/discovery": [
+"/docs/integrations/github/discovery/",
+"GitHub 디스커버리"
+],
+"/docs/integrations/github/github-apps": [
+"/docs/integrations/github/github-apps/",
+"GitHub Apps 인증"
+],
+"/docs/integrations/github/locations": [
+"/docs/integrations/github/locations/",
+"GitHub 로케이션"
+],
+"/docs/integrations/github/org": [
+"/docs/integrations/github/org/",
+"GitHub 조직 데이터"
+],
+"/docs/integrations/gitlab/discovery": [
+"/docs/integrations/gitlab/discovery/",
+"GitLab 디스커버리"
+],
+"/docs/integrations/gitlab/locations": [
+"/docs/integrations/gitlab/locations/",
+"GitLab 로케이션"
+],
+"/docs/integrations/gitlab/org": [
+"/docs/integrations/gitlab/org/",
+"GitLab 조직 데이터"
+],
+"/docs/integrations/google-cloud-storage/locations": [
+"/docs/integrations/google-cloud-storage/locations/",
+"Google Cloud Storage 로케이션"
+],
+"/docs/integrations/harness/locations": [
+"/docs/integrations/harness/locations/",
+"Harness 로케이션"
+],
+"/docs/integrations": [
+"/docs/integrations/",
+"통합"
+],
+"/docs/integrations/index": [
+"/docs/integrations/",
+"통합"
+],
+"/docs/integrations/keycloak/org": [
+"/docs/integrations/keycloak/org/",
+"Keycloak 조직 데이터"
+],
+"/docs/integrations/ldap/org--old": [
+"/docs/integrations/ldap/org--old/",
+"LDAP 조직 데이터"
+],
+"/docs/integrations/ldap/org": [
+"/docs/integrations/ldap/org/",
+"LDAP 조직 데이터"
+],
+"/docs/integrations/okta/org": [
+"/docs/integrations/okta/org/",
+"Okta 조직 데이터"
+],
+"/docs/landing-page/doc-landing-page": [
+"/docs/landing-page/doc-landing-page/",
+"문서"
+],
+"/docs/notifications/index--old": [
+"/docs/notifications/index--old/",
+"시작하기 (기존 프론트엔드 시스템)"
+],
+"/docs/notifications": [
+"/docs/notifications/",
+"시작하기"
+],
+"/docs/notifications/index": [
+"/docs/notifications/",
+"시작하기"
+],
+"/docs/notifications/processors": [
+"/docs/notifications/processors/",
+"프로세서"
+],
+"/docs/notifications/usage--old": [
+"/docs/notifications/usage--old/",
+"사용법 (기존 프론트엔드 시스템)"
+],
+"/docs/notifications/usage": [
+"/docs/notifications/usage/",
+"사용법"
+],
+"/docs/openapi/01-getting-started": [
+"/docs/openapi/01-getting-started/",
+"Backstage 플러그인에서 OpenAPI 시작하기"
+],
+"/docs/openapi/generate-client": [
+"/docs/openapi/generate-client/",
+"OpenAPI 스펙으로 클라이언트 생성"
+],
+"/docs/openapi/generated-docs/404": [
+"/docs/openapi/generated-docs/404/",
+"API 문서를 찾을 수 없음"
+],
+"/docs/openapi/test-case-validation": [
+"/docs/openapi/test-case-validation/",
+"테스트 데이터로 OpenAPI 스펙 검증"
+],
+"/docs/overview/adopting": [
+"/docs/overview/adopting/",
+"도입 전략"
+],
+"/docs/overview/architecture-overview": [
+"/docs/overview/architecture-overview/",
+"아키텍처 개요"
+],
+"/docs/overview/background": [
+"/docs/overview/background/",
+"Spotify 이야기"
+],
+"/docs/overview/logos": [
+"/docs/overview/logos/",
+"로고"
+],
+"/docs/overview/roadmap": [
+"/docs/overview/roadmap/",
+"로드맵"
+],
+"/docs/overview/support": [
+"/docs/overview/support/",
+"지원과 커뮤니티"
+],
+"/docs/overview/technical-overview": [
+"/docs/overview/technical-overview/",
+"기술 개요"
+],
+"/docs/overview/threat-model": [
+"/docs/overview/threat-model/",
+"Backstage 위협 모델"
+],
+"/docs/overview/versioning-policy": [
+"/docs/overview/versioning-policy/",
+"릴리스와 버전 관리 정책"
+],
+"/docs/overview/vision": [
+"/docs/overview/vision/",
+"비전"
+],
+"/docs/overview/what-is-backstage": [
+"/docs/overview/what-is-backstage/",
+"Backstage란?"
+],
+"/docs/permissions/concepts": [
+"/docs/permissions/concepts/",
+"개념"
+],
+"/docs/permissions/custom-rules": [
+"/docs/permissions/custom-rules/",
+"사용자 정의 권한 규칙 정의"
+],
+"/docs/permissions/frontend-integration": [
+"/docs/permissions/frontend-integration/",
+"프론트엔드 통합"
+],
+"/docs/permissions/getting-started": [
+"/docs/permissions/getting-started/",
+"시작하기"
+],
+"/docs/permissions/overview": [
+"/docs/permissions/overview/",
+"개요"
+],
+"/docs/permissions/plugin-authors/01-setup": [
+"/docs/permissions/plugin-authors/01-setup/",
+"1. 튜토리얼 설정"
+],
+"/docs/permissions/plugin-authors/02-adding-a-basic-permission-check": [
+"/docs/permissions/plugin-authors/02-adding-a-basic-permission-check/",
+"2. 기본 권한 확인 추가"
+],
+"/docs/permissions/plugin-authors/03-adding-a-resource-permission-check": [
+"/docs/permissions/plugin-authors/03-adding-a-resource-permission-check/",
+"3. 리소스 권한 확인 추가"
+],
+"/docs/permissions/plugin-authors/04-authorizing-access-to-paginated-data": [
+"/docs/permissions/plugin-authors/04-authorizing-access-to-paginated-data/",
+"4. 페이지네이션된 데이터 접근 인가"
+],
+"/docs/permissions/plugin-authors/05-frontend-authorization": [
+"/docs/permissions/plugin-authors/05-frontend-authorization/",
+"5. 인가가 적용된 프론트엔드 컴포넌트"
+],
+"/docs/permissions/writing-a-policy": [
+"/docs/permissions/writing-a-policy/",
+"권한 정책 작성"
+],
+"/docs/plugins/add-to-directory": [
+"/docs/plugins/add-to-directory/",
+"디렉터리에 추가"
+],
+"/docs/plugins/analytics": [
+"/docs/plugins/analytics/",
+"플러그인 분석"
+],
+"/docs/plugins/backend-plugin": [
+"/docs/plugins/backend-plugin/",
+"백엔드 플러그인"
+],
+"/docs/plugins/call-existing-api": [
+"/docs/plugins/call-existing-api/",
+"기존 API 호출"
+],
+"/docs/plugins/composability": [
+"/docs/plugins/composability/",
+"컴포저빌리티 시스템"
+],
+"/docs/plugins/create-a-plugin": [
+"/docs/plugins/create-a-plugin/",
+"Backstage 플러그인 생성"
+],
+"/docs/plugins/feature-flags": [
+"/docs/plugins/feature-flags/",
+"기능 플래그"
+],
+"/docs/plugins": [
+"/docs/plugins/",
+"플러그인 소개(레거시)"
+],
+"/docs/plugins/index": [
+"/docs/plugins/",
+"플러그인 소개(레거시)"
+],
+"/docs/plugins/integrating-plugin-into-software-catalog": [
+"/docs/plugins/integrating-plugin-into-software-catalog/",
+"소프트웨어 카탈로그에 통합"
+],
+"/docs/plugins/integrating-search-into-plugins": [
+"/docs/plugins/integrating-search-into-plugins/",
+"플러그인에 검색 통합하기"
+],
+"/docs/plugins/internationalization": [
+"/docs/plugins/internationalization/",
+"국제화"
+],
+"/docs/plugins/new-backend-system": [
+"/docs/plugins/new-backend-system/",
+"새 백엔드 시스템"
+],
+"/docs/plugins/observability": [
+"/docs/plugins/observability/",
+"옵저버빌리티"
+],
+"/docs/plugins/plugin-development": [
+"/docs/plugins/plugin-development/",
+"플러그인 개발"
+],
+"/docs/plugins/plugin-directory-audit": [
+"/docs/plugins/plugin-directory-audit/",
+"플러그인 디렉터리 감사"
+],
+"/docs/plugins/proxying": [
+"/docs/plugins/proxying/",
+"프록시"
+],
+"/docs/plugins/structure-of-a-plugin": [
+"/docs/plugins/structure-of-a-plugin/",
+"플러그인의 구조"
+],
+"/docs/plugins/testing": [
+"/docs/plugins/testing/",
+"Jest로 테스트하기"
+],
+"/docs/publishing": [
+"/docs/publishing/",
+"릴리스 배포"
+],
+"/docs/references/glossary": [
+"/docs/references/glossary/",
+"용어집"
+],
+"/docs/references": [
+"/docs/references/",
+"패키지 색인"
+],
+"/docs/references/index": [
+"/docs/references/",
+"패키지 색인"
+],
+"/docs/references/writing-a-glossary-entry": [
+"/docs/references/writing-a-glossary-entry/",
+"용어집 항목 작성법"
+],
+"/docs/tooling/cli/overview": [
+"/docs/tooling/cli/overview/",
+"개요"
+],
+"/docs/tooling/cli/build-system": [
+"/docs/tooling/cli/build-system/",
+"빌드 시스템"
+],
+"/docs/tooling/cli/commands": [
+"/docs/tooling/cli/commands/",
+"명령"
+],
+"/docs/tooling/cli/templates": [
+"/docs/tooling/cli/templates/",
+"CLI 템플릿"
+],
+"/docs/tooling/cli/modules": [
+"/docs/tooling/cli/modules/",
+"개요"
+],
+"/docs/tooling/cli/building-cli-modules": [
+"/docs/tooling/cli/building-cli-modules/",
+"사용자 정의 CLI 모듈"
+],
+"/docs/tooling/cli/module-actions": [
+"/docs/tooling/cli/module-actions/",
+"액션 모듈"
+],
+"/docs/tooling/cli/module-ai": [
+"/docs/tooling/cli/module-ai/",
+"AI 모듈"
+],
+"/docs/tooling/cli/module-auth": [
+"/docs/tooling/cli/module-auth/",
+"인증 모듈"
+],
+"/docs/tooling/cli/module-build": [
+"/docs/tooling/cli/module-build/",
+"빌드 모듈"
+],
+"/docs/tooling/cli/module-catalog": [
+"/docs/tooling/cli/module-catalog/",
+"카탈로그 모듈"
+],
+"/docs/tooling/cli/module-config": [
+"/docs/tooling/cli/module-config/",
+"설정 모듈"
+],
+"/docs/tooling/cli/module-github": [
+"/docs/tooling/cli/module-github/",
+"GitHub 모듈"
+],
+"/docs/tooling/cli/module-info": [
+"/docs/tooling/cli/module-info/",
+"Info 모듈"
+],
+"/docs/tooling/cli/module-lint": [
+"/docs/tooling/cli/module-lint/",
+"Lint 모듈"
+],
+"/docs/tooling/cli/module-maintenance": [
+"/docs/tooling/cli/module-maintenance/",
+"유지보수 모듈"
+],
+"/docs/tooling/cli/module-migrate": [
+"/docs/tooling/cli/module-migrate/",
+"마이그레이션 모듈"
+],
+"/docs/tooling/cli/module-new": [
+"/docs/tooling/cli/module-new/",
+"New 모듈"
+],
+"/docs/tooling/cli/module-oxlint": [
+"/docs/tooling/cli/module-oxlint/",
+"Oxlint 모듈"
+],
+"/docs/tooling/cli/module-package-manager-yarn": [
+"/docs/tooling/cli/module-package-manager-yarn/",
+"Yarn 패키지 매니저 모듈"
+],
+"/docs/tooling/cli/module-scaffolder": [
+"/docs/tooling/cli/module-scaffolder/",
+"Scaffolder 모듈"
+],
+"/docs/tooling/cli/module-search": [
+"/docs/tooling/cli/module-search/",
+"Search 모듈"
+],
+"/docs/tooling/cli/module-test": [
+"/docs/tooling/cli/module-test/",
+"테스트 모듈"
+],
+"/docs/tooling/cli/module-translations": [
+"/docs/tooling/cli/module-translations/",
+"번역 모듈"
+],
+"/docs/tooling/codemods": [
+"/docs/tooling/codemods/",
+"Codemod 활용"
+],
+"/docs/tooling/local-dev/debugging": [
+"/docs/tooling/local-dev/debugging/",
+"Backstage 디버깅"
+],
+"/docs/tooling/local-dev/linking-local-packages": [
+"/docs/tooling/local-dev/linking-local-packages/",
+"로컬 패키지 연결"
+],
+"/docs/tooling/local-dev/profiling": [
+"/docs/tooling/local-dev/profiling/",
+"Backstage 프로파일링"
+],
+"/docs/tooling/package-metadata": [
+"/docs/tooling/package-metadata/",
+"패키지 메타데이터"
+],
+"/docs/tutorials/auth-service-migration": [
+"/docs/tutorials/auth-service-migration/",
+"새 인증 서비스로 마이그레이션"
+],
+"/docs/tutorials/backend-to-backend-auth": [
+"/docs/tutorials/backend-to-backend-auth/",
+"백엔드 간 인증"
+],
+"/docs/tutorials/configuring-plugin-databases": [
+"/docs/tutorials/configuring-plugin-databases/",
+"플러그인 데이터베이스 설정"
+],
+"/docs/tutorials/corporate-proxy": [
+"/docs/tutorials/corporate-proxy/",
+"사내 프록시 뒤에서 Backstage 실행"
+],
+"/docs/tutorials/enable-public-entry--old": [
+"/docs/tutorials/enable-public-entry--old/",
+"공개 진입점 활성화(기존 프론트엔드 시스템)"
+],
+"/docs/tutorials/enable-public-entry": [
+"/docs/tutorials/enable-public-entry/",
+"공개 진입점 활성화"
+],
+"/docs/tutorials/integrating-event-driven-updates-with-entity-providers": [
+"/docs/tutorials/integrating-event-driven-updates-with-entity-providers/",
+"이벤트 기반 업데이트를 엔티티 프로바이더와 통합하기"
+],
+"/docs/tutorials/jest30-migration": [
+"/docs/tutorials/jest30-migration/",
+"Jest 30으로 마이그레이션하기"
+],
+"/docs/tutorials/jsx-transform-migration": [
+"/docs/tutorials/jsx-transform-migration/",
+"새 JSX 트랜스폼으로 전환하기"
+],
+"/docs/tutorials/manual-knex-rollback": [
+"/docs/tutorials/manual-knex-rollback/",
+"Knex로 수동 롤백하기"
+],
+"/docs/tutorials/package-role-migration": [
+"/docs/tutorials/package-role-migration/",
+"패키지 역할 마이그레이션"
+],
+"/docs/tutorials/react-router-stable-migration": [
+"/docs/tutorials/react-router-stable-migration/",
+"React Router 6.0 마이그레이션"
+],
+"/docs/tutorials/react18-migration": [
+"/docs/tutorials/react18-migration/",
+"React 18로 마이그레이션하기"
+],
+"/docs/tutorials/setup-opentelemetry": [
+"/docs/tutorials/setup-opentelemetry/",
+"OpenTelemetry 설정하기"
+],
+"/docs/tutorials/switching-sqlite-postgres": [
+"/docs/tutorials/switching-sqlite-postgres/",
+"Backstage를 SQLite에서 PostgreSQL로 전환하기"
+],
+"/docs/tutorials/using-backstage-proxy-within-plugin": [
+"/docs/tutorials/using-backstage-proxy-within-plugin/",
+"플러그인 안에서 Backstage 프록시 사용하기"
+],
+"/docs/tutorials/yarn-migration": [
+"/docs/tutorials/yarn-migration/",
+"Yarn 4로 마이그레이션하기"
+]
+}

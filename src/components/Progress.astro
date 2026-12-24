@@ -1,0 +1,42 @@
+---
+import { countOf, quizSets, type Product } from '../lib/notes'
+import { href } from '../lib/url'
+interface Props { product: Product; path: (id: string) => string }
+const { product, path } = Astro.props
+---
+
+<section class="card" id="progress" data-product={product} data-total={countOf(product)}>
+  <h2>연습문제 진행</h2>
+  {quizSets[product].map((d, i) => (
+    <a class="meter" href={href(path(d.id))} data-progress={d.questions.map((q) => q.id).join(' ')}>
+      <span>{d.title}</span><span class="track"><span style={`background:var(--chart-${i + 1})`} /></span><span class="num muted">0/{d.questions.length}</span>
+    </a>
+  ))}
+  <p class="muted" id="insight">아직 푼 문제가 없다. 영역마다 15문항이며 기록은 이 브라우저에만 남는다.</p>
+</section>
+
+<style>
+  #insight { margin-top: 0.75rem; }
+  .meter:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+</style>
+
+<script>
+  import { answersKey, load, type Answers } from '../scripts/store'
+  const box = document.getElementById('progress')!
+  const answers = load<Answers>(answersKey(box.dataset.product!), {})
+  let solved = 0
+  let least: { name: string; rate: number } | undefined
+  for (const row of document.querySelectorAll<HTMLElement>('[data-progress]')) {
+    const ids = row.dataset.progress!.split(' ')
+    const done = ids.filter((id) => id in answers).length
+    solved += done
+    row.querySelector<HTMLElement>('.track > span')!.style.width = `${(done / ids.length) * 100}%`
+    row.querySelector('.num')!.textContent = `${done}/${ids.length}`
+    const rate = done / ids.length
+    if (!least || rate < least.rate) least = { name: row.firstElementChild!.textContent!, rate }
+  }
+  const insight = document.getElementById('insight')!
+  const total = Number(box.dataset.total)
+  if (solved === total) insight.textContent = `${total}문항을 모두 풀었다. 모의고사로 영역별 정답률을 확인한다.`
+  else if (solved) insight.textContent = `${total}문항 중 ${solved}문항을 풀었다. 진행이 가장 느린 영역은 ${least!.name}이다. 이 영역부터 이어서 푼다.`
+</script>

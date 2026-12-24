@@ -1,0 +1,65 @@
+---
+import CodeBox from '../../../components/CodeBox.astro'
+import DomainHead from '../../../components/DomainHead.astro'
+import Pairs from '../../../components/Pairs.astro'
+import Sources from '../../../components/Sources.astro'
+import Base from '../../../layouts/Base.astro'
+import { domains, inline, NOTES_TITLE, type Domain } from '../../../lib/notes'
+export const getStaticPaths = () => domains.map((d) => ({ params: { domain: d.id }, props: { d } }))
+const { d } = Astro.props as { d: Domain }
+---
+
+<Base title="실습" crumbs={[[NOTES_TITLE, '/backstage/'], [d.title, `/backstage/${d.id}/`]]} description={`${d.title} 실습`} notice>
+  <DomainHead domain={d} tab="labs" />
+  {d.labs.map((l, i) => (
+    <details class="item" id={l.id} open={i === 0}>
+      <summary><span class="id">{l.id}</span><h2>{l.title}</h2><span class="muted small nowrap">{l.time}</span></summary>
+      <div class="stack">
+        <div class="toolbar"><p class="grow" set:html={inline(l.goal)} /><label class="check"><input type="checkbox" data-lab={l.id} /> 완료</label></div>
+        <div class="split">
+          <ol class="steps">
+            {l.steps.map((s) => (
+              <li>
+                <h3 set:html={inline(s.title)} />
+                {s.desc && <p class="muted" set:html={inline(s.desc)} />}
+                {s.code && <CodeBox label={s.code.lang} lang={s.code.lang} src={s.code.src} />}
+                {s.expect && <p><strong>확인</strong> <span set:html={inline(s.expect)} /></p>}
+              </li>
+            ))}
+          </ol>
+          <div class="stack">
+            <section class="card"><h2>꼭 익힐 것</h2><ul class="list">{l.mustKnow.map((m) => <li set:html={inline(m)} />)}</ul></section>
+            {l.breakIt && l.breakIt.length > 0 && (
+              <section class="card"><h2>일부러 망가뜨리기</h2><ul class="list">
+                {l.breakIt.map((b) => <li><span set:html={inline(b.do)} /><div class="muted">증상: <span set:html={inline(b.symptom)} /></div><div class="muted">해결: <span set:html={inline(b.fix)} /></div></li>)}
+              </ul></section>
+            )}
+            {l.sources && <section class="card"><h2>근거 문서</h2><Sources urls={l.sources} /></section>}
+          </div>
+        </div>
+        {l.traps && l.traps.length > 0 && <section class="block"><h3>헷갈리는 내용</h3><Pairs items={l.traps} /></section>}
+      </div>
+    </details>
+  ))}
+</Base>
+
+<script>
+  import { LABS, load, save } from '../../../scripts/store'
+  const done = load<Record<string, boolean>>(LABS, {})
+  for (const box of document.querySelectorAll<HTMLInputElement>('[data-lab]')) {
+    box.checked = !!done[box.dataset.lab!]
+    box.addEventListener('change', () => {
+      if (box.checked) done[box.dataset.lab!] = true
+      else delete done[box.dataset.lab!]
+      save(LABS, done)
+    })
+  }
+  const reveal = () => {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)))
+    if (!(target instanceof HTMLDetailsElement)) return
+    target.open = true
+    target.scrollIntoView()
+  }
+  addEventListener('hashchange', reveal)
+  reveal()
+</script>

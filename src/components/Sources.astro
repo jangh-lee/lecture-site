@@ -1,0 +1,11 @@
+---
+import { koreanDoc } from '../lib/notes'
+interface Props { urls: string[] }
+const links = Astro.props.urls
+  .map((url) => koreanDoc(url) ?? { url, title: new URL(url).pathname.replace(/\/$/, '').split('/').at(-1)!, code: true })
+  .sort((a, b) => Number('code' in a) - Number('code' in b))
+---
+
+<ul class="list small">
+  {links.map((l) => <li><a class="link" href={l.url}>{l.title}</a>{'code' in l && <span class="muted"> 영문</span>}</li>)}
+</ul>
