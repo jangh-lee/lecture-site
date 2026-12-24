@@ -1,0 +1,26 @@
+---
+import CodeBox from '../../../components/CodeBox.astro'
+import DomainHead from '../../../components/DomainHead.astro'
+import Base from '../../../layouts/Base.astro'
+import { domains, inline, NOTES_TITLE, type Domain } from '../../../lib/notes'
+export const getStaticPaths = () => domains.map((d) => ({ params: { domain: d.id }, props: { d } }))
+const { d } = Astro.props as { d: Domain }
+---
+
+<Base title={d.title} crumbs={[[NOTES_TITLE, '/notes/']]} description={`${d.title} 핵심 요약`} notice>
+  <DomainHead domain={d} tab="" />
+  {d.topics.map((t, i) => (
+    <details class="item" id={t.id} open={i === 0}>
+      <summary><h2>{t.nameKo}</h2></summary>
+      <div class="stack">
+        <div class="split">
+          <ul class="list">{t.notes.map((n) => <li set:html={inline(n)} />)}</ul>
+          <div class="stack">
+            {t.pitfalls && t.pitfalls.length > 0 && <div class="card"><h2>헷갈리는 점</h2><ul class="list">{t.pitfalls.map((p) => <li set:html={inline(p)} />)}</ul></div>}
+            {t.code?.map((c) => <CodeBox {...c} />)}
+          </div>
+        </div>
+      </div>
+    </details>
+  ))}
+</Base>

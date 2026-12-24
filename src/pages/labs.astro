@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro'
+import { COURSE, COURSE_REPO, labCount, labGroups, labUrl } from '../data/labs'
+---
+
+<Base title="실습 교안" description="Naver Cloud 기반 AI·클라우드 실습 교안 목록">
+  <div class="head">
+    <div><h1>실습 교안</h1><p class="lead">Naver Cloud 실습 {labCount}개</p></div>
+    <div class="toolbar"><a class="btn" href={COURSE_REPO}>실습 코드</a><a class="btn primary" href={COURSE}>교안 열기</a></div>
+  </div>
+  <div class="masonry">
+    {labGroups.map((g) => (
+      <section class="card">
+        <h2>{g.title}</h2>
+        <ul class="rows">
+          {g.labs.map(([slug, title, summary]) => (
+            <li><a href={labUrl(slug)}><strong><span class="id">{slug.slice(0, 3)}</span> {title}</strong><span class="muted small">{summary}</span></a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .masonry { columns: 2; column-gap: 1.5rem; }
+  .masonry > section { break-inside: avoid; margin-bottom: 1.5rem; }
+  @media (max-width: 60rem) { .masonry { columns: 1; } }
+</style>

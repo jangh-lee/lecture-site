@@ -1,0 +1,18 @@
+---
+import { koreanDoc } from '../lib/notes'
+interface Props { urls: string[] }
+const links = Astro.props.urls.map((url) => {
+  const u = new URL(url)
+  const label = u.hostname === 'github.com' ? u.pathname.split('/').at(-1)! : u.pathname.replace(/\/(index)?$/, '').split('/').slice(-2).join('/')
+  return { url, ko: koreanDoc(url), label }
+})
+---
+
+<ul class="list small">
+  {links.map((l) => (
+    <li>
+      <a class="link" href={l.ko ?? l.url}>{l.label}</a>
+      {l.ko && <a class="muted link" href={l.url} aria-label={`${l.label} 원문`}>원문</a>}
+    </li>
+  ))}
+</ul>

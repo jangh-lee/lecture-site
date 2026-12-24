@@ -1,0 +1,116 @@
+---
+import { domains, NOTES_TITLE } from '../lib/notes'
+import { current, href } from '../lib/url'
+import '../styles/global.css'
+
+interface Props {
+  title: string
+  description?: string
+  crumbs?: [label: string, path: string][]
+  notice?: boolean
+}
+const { title, description, crumbs = [], notice = false } = Astro.props
+const path = current(Astro.url)
+const site = 'DevOps James 강의'
+const isHome = path === '/'
+
+const groups: { title: string; items: { label: string; path: string; tail?: string; deep?: boolean }[] }[] = [
+  {
+    title: '강의',
+    items: [
+      { label: '홈', path: '/' },
+      { label: '실습 교안', path: '/labs/' },
+      { label: '번역 문서', path: '/docs/' },
+    ],
+  },
+  {
+    title: NOTES_TITLE,
+    items: [
+      { label: '개요', path: '/notes/' },
+      ...domains.map((d) => ({ label: d.title, path: `/notes/${d.id}/`, tail: `${d.weight}%`, deep: true })),
+      { label: '실습 목록', path: '/notes/labs/' },
+      { label: '헷갈리는 내용', path: '/notes/pitfalls/' },
+      { label: '모의고사', path: '/notes/mock/' },
+    ],
+  },
+]
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{isHome ? site : `${title} | ${site}`}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
+    <script is:inline>
+      {
+        const root = document.documentElement
+        const read = (key) => { try { return localStorage.getItem(key) } catch { return null } }
+        root.dataset.theme = read('theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        if (read('sidebar') === 'closed' && matchMedia('(min-width: 48.01rem)').matches) root.dataset.sidebar = 'closed'
+      }
+    </script>
+  </head>
+  <body data-base={href('/')}>
+    <a class="sr skip" href="#main">본문으로 이동</a>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href={href('/')}>{site}</a>
+      <nav aria-label="주 메뉴">
+        {
+          groups.map((g) => (
+            <>
+              <div class="group">{g.title}</div>
+              <ul class="nav">
+                {g.items.map((i) => (
+                  <li>
+                    <a href={href(i.path)} aria-current={(i.deep ? path.startsWith(i.path) : path === i.path) ? 'page' : undefined}>
+                      {i.label}
+                      {i.tail && <span>{i.tail}</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ))
+        }
+      </nav>
+    </aside>
+    <div class="scrim" data-close-drawer></div>
+    <div class="frame">
+      <header class="header">
+        <button class="btn icon" type="button" id="menu" aria-label="메뉴 접기·펼치기" aria-controls="sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path></svg>
+        </button>
+        <nav aria-label="현재 위치" style="flex:1;min-width:0">
+          <ol class="crumbs">
+            {crumbs.map(([label, to]) => <li><a href={href(to)}>{label}</a></li>)}
+            <li aria-current="page">{title}</li>
+          </ol>
+        </nav>
+        <button class="btn search" type="button" id="search-open" aria-label="검색">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+          <span>검색</span><kbd>/</kbd>
+        </button>
+        <button class="btn icon" type="button" id="theme" aria-label="라이트·다크 모드 전환">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path></svg>
+        </button>
+      </header>
+      <main class="main" id="main" data-pagefind-body><slot /></main>
+      {
+        notice && (
+          <footer class="foot">
+            Linux Foundation·CNCF와 무관한 독립 교육자료입니다. 연습문제는 공식 문서를 근거로 만든 자작 문항입니다.
+          </footer>
+        )
+      }
+    </div>
+    <dialog id="search" aria-label="검색">
+      <input type="search" placeholder="검색어" aria-label="검색어" autocomplete="off" />
+      <ul aria-live="polite"></ul>
+    </dialog>
+    <script src="../scripts/shell.ts"></script>
+  </body>
+</html>

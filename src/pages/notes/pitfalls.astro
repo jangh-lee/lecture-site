@@ -1,0 +1,22 @@
+---
+import Pairs from '../../components/Pairs.astro'
+import Base from '../../layouts/Base.astro'
+import { domains, NOTES_TITLE } from '../../lib/notes'
+import { href } from '../../lib/url'
+---
+
+<Base title="헷갈리는 내용" crumbs={[[NOTES_TITLE, '/notes/']]} description="Backstage를 배울 때 헷갈리기 쉬운 내용" notice>
+  <div class="head"><div><h1>헷갈리는 내용</h1></div></div>
+  <nav class="tabs" aria-label="영역">{domains.map((d) => <a href={`#${d.id}`}>{d.title}</a>)}</nav>
+  {domains.map((d) => (
+    <section id={d.id} style="margin-bottom:2rem">
+      <h2>{d.title}</h2>
+      {d.labs.filter((l) => l.traps?.length).map((l, i) => (
+        <details class="item" open={i === 0}>
+          <summary><span class="id">{l.id}</span><h3>{l.title}</h3></summary>
+          <div class="stack"><Pairs items={l.traps!} /><a class="link small" href={href(`/notes/${d.id}/labs/#${l.id}`)}>실습 보기</a></div>
+        </details>
+      ))}
+    </section>
+  ))}
+</Base>

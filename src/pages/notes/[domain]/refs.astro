@@ -1,0 +1,23 @@
+---
+import DomainHead from '../../../components/DomainHead.astro'
+import Base from '../../../layouts/Base.astro'
+import { domains, koreanDoc, NOTES_TITLE, type Domain } from '../../../lib/notes'
+export const getStaticPaths = () => domains.map((d) => ({ params: { domain: d.id }, props: { d } }))
+const { d } = Astro.props as { d: Domain }
+const key = d.docs.map((x) => new URL(x.url).pathname.replace(/\/(index)?$/, ''))
+const items = d.resources
+  .map((r) => ({ ...r, ko: koreanDoc(r.url), first: key.includes(new URL(r.url).pathname.replace(/\/(index)?$/, '')) }))
+  .sort((a, b) => Number(b.first) - Number(a.first) || Number(!!b.ko) - Number(!!a.ko))
+---
+
+<Base title="문서" crumbs={[[NOTES_TITLE, '/notes/'], [d.title, `/notes/${d.id}/`]]} description={`${d.title} 관련 공식 문서`} notice>
+  <DomainHead domain={d} tab="refs" />
+  <table>
+    <thead><tr><th scope="col">문서</th><th scope="col">내용</th><th scope="col" class="nowrap">원문</th></tr></thead>
+    <tbody>
+      {items.map((r) => (
+        <tr><td><a class="link" href={r.ko ?? r.url}>{r.title}</a>{r.ko && <span class="muted small"> 한국어</span>}</td><td class="muted">{r.why}</td><td class="nowrap">{r.ko ? <a class="link" href={r.url} aria-label={`${r.title} 원문`}>원문</a> : <span class="muted">영문</span>}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</Base>

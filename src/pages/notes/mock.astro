@@ -1,0 +1,124 @@
+---
+import Question from '../../components/Question.astro'
+import Base from '../../layouts/Base.astro'
+import { domains, NOTES_TITLE, questionCount } from '../../lib/notes'
+---
+
+<Base title="모의고사" crumbs={[[NOTES_TITLE, '/notes/']]} description="Backstage 자작 모의고사" notice>
+  <div id="mock" data-phase="idle" data-pagefind-ignore>
+    <div class="head"><div><h1>모의고사</h1><p class="lead">{questionCount}문항 · 90분 · 목표 75%</p></div><button class="btn primary" type="button" id="start">시작</button></div>
+    <div class="toolbar sticky" id="bar" hidden>
+      <span class="num" id="timer" role="timer">90:00</span><span class="muted num" id="count"></span><span class="grow"></span>
+      <button class="btn" type="button" id="quit">그만두기</button><button class="btn primary" type="button" id="submit">제출</button>
+    </div>
+    <section class="card" id="result" tabindex="-1" hidden>
+      <h2 id="total"></h2>
+      {domains.map((d, i) => <div class="meter" data-domain={d.id}><span>{d.title}</span><span class="track"><span style={`background:var(--chart-${i + 1})`} /></span><span class="num"></span></div>)}
+      <p class="muted" id="analysis"></p>
+    </section>
+    <h2 id="wrong" style="margin-top:2rem" hidden></h2>
+    <div id="paper" hidden>
+      {domains.map((d) => d.questions.map((q, i) => <div data-of={d.id}><Question q={q} index={i} topic={d.title} /></div>))}
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { isRight, onPick, paint } from '../../scripts/question'
+  import { load, save } from '../../scripts/store'
+
+  const LIMIT = 90 * 60
+  const KEY = 'notes:mock'
+  interface State { phase: 'idle' | 'run' | 'done'; order: string[]; picks: Record<string, number>; start: number }
+  const $ = (id: string) => document.getElementById(id)!
+  const paper = $('paper')
+  const items = new Map([...paper.querySelectorAll<HTMLElement>('.q')].map((el) => [el.dataset.q!, el]))
+  const idle = (): State => ({ phase: 'idle', order: [], picks: {}, start: 0 })
+  let state = load<State>(KEY, idle())
+  if (state.order.some((id) => !items.has(id))) state = idle()
+  let tick = 0
+
+  const count = () => ($('count').textContent = `${Object.keys(state.picks).length}/${state.order.length} 답함`)
+  const set = (next: State) => {
+    state = next
+    save(KEY, state)
+    render()
+  }
+  const finish = () => {
+    set({ ...state, phase: 'done' })
+    scrollTo(0, 0)
+    $('result').focus({ preventScroll: true })
+  }
+  const clock = () => {
+    const left = Math.max(0, Math.ceil(LIMIT - (Date.now() - state.start) / 1000))
+    $('timer').textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`
+    if (!left) finish()
+  }
+
+  function render() {
+    clearInterval(tick)
+    const { phase } = state
+    $('start').hidden = phase === 'run'
+    $('start').textContent = phase === 'done' ? '다시 시작' : '시작'
+    $('bar').hidden = phase !== 'run'
+    $('quit').textContent = '그만두기'
+    delete $('quit').dataset.armed
+    $('result').hidden = $('wrong').hidden = phase !== 'done'
+    paper.hidden = phase === 'idle'
+    const shown = phase === 'done' ? state.order.filter((id) => !isRight(items.get(id)!, state.picks[id])) : state.order
+    shown.forEach((id, i) => {
+      const el = items.get(id)!
+      el.querySelector('[data-no]')!.textContent = String(i + 1)
+      paint(el, state.picks[id], phase === 'done')
+      paper.append(el.parentElement!)
+    })
+    const visible = new Set(shown)
+    for (const [id, el] of items) el.parentElement!.hidden = !visible.has(id)
+    if (phase === 'run') {
+      count()
+      tick = window.setInterval(clock, 1000)
+      clock()
+    }
+    if (phase === 'done') score(shown.length)
+  }
+
+  function score(wrong: number) {
+    const total = state.order.length
+    const pct = Math.round(((total - wrong) / total) * 100)
+    $('total').textContent = `${pct}% · ${total}문항 중 ${total - wrong}개 정답`
+    $('wrong').textContent = wrong ? `틀린 문제 ${wrong}개` : '모두 맞혔다.'
+    let weak = { name: '', rate: 101 }
+    for (const row of document.querySelectorAll<HTMLElement>('[data-domain]')) {
+      const mine = state.order.filter((id) => items.get(id)!.parentElement!.dataset.of === row.dataset.domain)
+      const rate = Math.round((mine.filter((id) => isRight(items.get(id)!, state.picks[id])).length / mine.length) * 100)
+      row.querySelector<HTMLElement>('.track > span')!.style.width = `${rate}%`
+      row.querySelector('.num')!.textContent = `${rate}%`
+      if (rate < weak.rate) weak = { name: row.firstElementChild!.textContent!, rate }
+    }
+    $('analysis').textContent = wrong
+      ? `목표 75%${pct >= 75 ? '를 넘었다' : `까지 ${75 - pct}%p 남았다`}. 정답률이 가장 낮은 영역은 ${weak.name}(${weak.rate}%)이다. 이 영역의 요약과 실습을 다시 본다.`
+      : '전 영역을 맞혔다. 실습에서 직접 해 보지 않은 항목이 있는지 확인한다.'
+  }
+
+  $('start').addEventListener('click', () => {
+    const order = [...items.keys()]
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[order[i], order[j]] = [order[j]!, order[i]!]
+    }
+    set({ phase: 'run', order, picks: {}, start: Date.now() })
+  })
+  $('submit').addEventListener('click', finish)
+  $('quit').addEventListener('click', () => {
+    if ($('quit').dataset.armed) return set(idle())
+    $('quit').dataset.armed = '1'
+    $('quit').textContent = '기록 지우고 종료'
+  })
+  onPick(paper, (el, i) => {
+    state.picks[el.dataset.q!] = i
+    save(KEY, state)
+    paint(el, i, false)
+    count()
+  })
+  render()
+</script>

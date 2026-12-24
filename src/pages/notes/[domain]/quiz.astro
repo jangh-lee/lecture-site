@@ -1,0 +1,40 @@
+---
+import DomainHead from '../../../components/DomainHead.astro'
+import Question from '../../../components/Question.astro'
+import Base from '../../../layouts/Base.astro'
+import { domains, NOTES_TITLE, type Domain } from '../../../lib/notes'
+export const getStaticPaths = () => domains.map((d) => ({ params: { domain: d.id }, props: { d } }))
+const { d } = Astro.props as { d: Domain }
+const topics = new Map(d.topics.map((t) => [t.id, t.nameKo]))
+---
+
+<Base title="연습문제" crumbs={[[NOTES_TITLE, '/notes/'], [d.title, `/notes/${d.id}/`]]} description={`${d.title} 연습문제`} notice>
+  <DomainHead domain={d} tab="quiz" />
+  <div class="toolbar"><span class="num" id="score" role="status">0/{d.questions.length} 풀이</span><button class="btn" type="button" id="reset">다시 풀기</button></div>
+  <div id="quiz">{d.questions.map((q, i) => <Question q={q} index={i} topic={topics.get(q.topic) ?? ''} />)}</div>
+</Base>
+
+<script>
+  import { isRight, onPick, paint } from '../../../scripts/question'
+  import { ANSWERS, load, save, type Answers } from '../../../scripts/store'
+  const answers = load<Answers>(ANSWERS, {})
+  const quiz = document.getElementById('quiz')!
+  const items = [...quiz.querySelectorAll<HTMLElement>('.q')]
+  const render = () => {
+    for (const el of items) paint(el, answers[el.dataset.q!], el.dataset.q! in answers)
+    const done = items.filter((el) => el.dataset.q! in answers)
+    const right = done.filter((el) => isRight(el, answers[el.dataset.q!])).length
+    document.getElementById('score')!.textContent = `${done.length}/${items.length} 풀이 · ${right} 정답`
+  }
+  onPick(quiz, (el, i) => {
+    answers[el.dataset.q!] = i
+    save(ANSWERS, answers)
+    render()
+  })
+  document.getElementById('reset')!.addEventListener('click', () => {
+    for (const el of items) delete answers[el.dataset.q!]
+    save(ANSWERS, answers)
+    render()
+  })
+  render()
+</script>

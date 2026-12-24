@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro'
+import { docSites } from '../data/docs'
+import { labCount, labGroups, labUrl } from '../data/labs'
+import { allLabs, domains, NOTES_TITLE, questionCount } from '../lib/notes'
+import { href } from '../lib/url'
+---
+
+<Base title="홈" description="AI·클라우드 실습 교안, 공식 문서 한국어 번역, 학습 노트">
+  <div class="head">
+    <div><h1>AI·클라우드 실습 강의</h1><p class="lead">Naver Cloud 실습 {labCount}개, 한국어 공식 문서, 학습 노트</p></div>
+    <a class="btn primary" href={labUrl('001-api-server')}>첫 실습 시작</a>
+  </div>
+  <div class="home">
+    <section class="card" aria-labelledby="h-labs">
+      <h2 id="h-labs"><a class="link" href={href('/labs/')}>실습 교안</a></h2>
+      <div class="groups">
+        {labGroups.map((g) => (
+          <div>
+            <h3 class="muted">{g.title}</h3>
+            <ul class="rows plain">{g.labs.map(([slug, title]) => <li><a href={labUrl(slug)}><span><span class="id">{slug.slice(0, 3)}</span> {title}</span></a></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+    <div class="stack">
+      <section class="card" aria-labelledby="h-docs">
+        <h2 id="h-docs"><a class="link" href={href('/docs/')}>번역 문서</a></h2>
+        <ul class="rows">
+          {docSites.map((s) => (
+            <li><a href={`${s.url}/`}><strong>{s.name}</strong><span class="muted">{s.summary} · {s.pages}쪽</span></a></li>
+          ))}
+        </ul>
+      </section>
+      <section class="card" aria-labelledby="h-notes">
+        <h2 id="h-notes"><a class="link" href={href('/notes/')}>{NOTES_TITLE}</a></h2>
+        <ul class="rows">
+          {domains.map((d) => (
+            <li><a href={href(`/notes/${d.id}/`)}><strong>{d.title}</strong><span class="muted">실습 {d.labs.length}개 · 문제 {d.questions.length}개</span></a></li>
+          ))}
+          <li><a href={href('/notes/mock/')}><strong>모의고사</strong><span class="muted">{questionCount}문항 · 90분</span></a></li>
+        </ul>
+        <span class="sr">실습 {allLabs.length}개</span>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .home { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: 1.5rem; align-items: start; }
+  .groups { columns: 2; column-gap: 2rem; }
+  .groups > div { break-inside: avoid; padding-bottom: 1rem; }
+  .groups h3 { font-weight: 500; font-size: 0.8125rem; margin-bottom: 0.25rem; }
+  .plain > li + li { border-top: 0; }
+  .plain a { padding-block: 0.25rem; }
+  @media (max-width: 60rem) { .home { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 36rem) { .groups { columns: 1; } .plain a { padding-block: 0.5rem; } }
+</style>
