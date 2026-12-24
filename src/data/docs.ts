@@ -1,9 +1,13 @@
+// 통합 주소(lec.devopsjames.shop)에서는 같은 도메인 아래 문서를 가리킨다
+export const hub = import.meta.env.PUBLIC_HUB === '1'
+const docsUrl = (id: string) => (hub ? `/docs/${id}` : `https://jangh-lee.github.io/${id}-docs-ko`)
+
 export const docSites = [
   {
     id: 'backstage',
     name: 'Backstage',
     summary: '개발자 포털 프레임워크',
-    url: 'https://jangh-lee.github.io/backstage-docs-ko',
+    url: docsUrl('backstage'),
     origin: 'https://backstage.io/docs/',
     version: 'v1.58.0',
     date: '2026-12-20',
@@ -23,7 +27,7 @@ export const docSites = [
     id: 'kyverno',
     name: 'Kyverno',
     summary: '쿠버네티스 정책 엔진',
-    url: 'https://jangh-lee.github.io/kyverno-docs-ko',
+    url: docsUrl('kyverno'),
     origin: 'https://kyverno.io/docs/',
     version: 'v1.20',
     date: '2026-11-12',
@@ -43,7 +47,7 @@ export const docSites = [
     id: 'opentelemetry',
     name: 'OpenTelemetry',
     summary: '옵저버빌리티 프레임워크',
-    url: 'https://jangh-lee.github.io/opentelemetry-docs-ko',
+    url: docsUrl('opentelemetry'),
     origin: 'https://opentelemetry.io/docs/',
     version: '2026-12-24',
     date: '2026-12-24',

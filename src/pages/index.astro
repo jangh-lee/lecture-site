@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
-import { docSites } from '../data/docs'
+import { docSites, hub } from '../data/docs'
 import { labCount, labGroups, labUrl } from '../data/labs'
 import { countOf, domains, quizSets } from '../lib/notes'
 import { href } from '../lib/url'
@@ -46,6 +46,12 @@ const [backstage, kyverno, otel] = docSites
         <h2 id="h-otel"><a class="link" href={href('/opentelemetry/docs/')}>OpenTelemetry</a></h2>
         <ul class="rows"><li><a href={href('/opentelemetry/docs/')}><strong>번역 문서</strong><span class="muted">{otel.pages}쪽</span></a></li></ul>
       </section>
+      {hub && (
+        <section class="card" aria-labelledby="h-tools">
+          <h2 id="h-tools">도구</h2>
+          <ul class="rows"><li><a href={href('/studio/')}><strong>구성도 편집기</strong><span class="muted">클라우드 구성도</span></a></li></ul>
+        </section>
+      )}
     </div>
   </div>
 </Base>
