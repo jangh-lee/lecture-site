@@ -2,8 +2,10 @@
 import Mock from '../../components/Mock.astro'
 import { docSites } from '../../data/docs'
 import Base from '../../layouts/Base.astro'
-export const getStaticPaths = () => docSites.map((s) => ({ params: { product: s.id }, props: { s } }))
-const { s } = Astro.props as { s: (typeof docSites)[number] }
+import { quizSets } from '../../lib/notes'
+type Site = Extract<(typeof docSites)[number], { id: keyof typeof quizSets }>
+export const getStaticPaths = () => docSites.filter((s): s is Site => s.id in quizSets).map((s) => ({ params: { product: s.id }, props: { s } }))
+const { s } = Astro.props as { s: Site }
 ---
 
 <Base title="모의고사" crumbs={[[s.name, `/${s.id}/`]]} description={`${s.name} 자작 모의고사`} notice>

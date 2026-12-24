@@ -4,12 +4,12 @@ import { docSites } from '../data/docs'
 import { labCount, labGroups, labUrl } from '../data/labs'
 import { countOf, domains, quizSets } from '../lib/notes'
 import { href } from '../lib/url'
-const [backstage, kyverno] = docSites
+const [backstage, kyverno, otel] = docSites
 ---
 
-<Base title="홈" description="AI·클라우드 실습 교안, Backstage·Kyverno 한국어 문서와 학습 자료">
+<Base title="홈" description="AI·클라우드 실습 교안, Backstage·Kyverno·OpenTelemetry 한국어 문서와 학습 자료">
   <div class="head">
-    <div><h1>AI·클라우드 실습 강의</h1><p class="lead">Naver Cloud 실습 {labCount}개, Backstage, Kyverno</p></div>
+    <div><h1>AI·클라우드 실습 강의</h1><p class="lead">Naver Cloud 실습 {labCount}개, Backstage, Kyverno, OpenTelemetry</p></div>
     <a class="btn primary" href={labUrl('001-api-server')}>첫 실습 시작</a>
   </div>
   <div class="home">
@@ -41,6 +41,10 @@ const [backstage, kyverno] = docSites
           {quizSets.kyverno.map((d) => <li><a href={href(`/kyverno/${d.id}/`)}><strong>{d.title}</strong><span class="muted">문제 {d.questions.length}개</span></a></li>)}
           <li><a href={href('/kyverno/mock/')}><strong>모의고사</strong><span class="muted">{countOf('kyverno')}문항 · 90분</span></a></li>
         </ul>
+      </section>
+      <section class="card" aria-labelledby="h-otel">
+        <h2 id="h-otel"><a class="link" href={href('/opentelemetry/docs/')}>OpenTelemetry</a></h2>
+        <ul class="rows"><li><a href={href('/opentelemetry/docs/')}><strong>번역 문서</strong><span class="muted">{otel.pages}쪽</span></a></li></ul>
       </section>
     </div>
   </div>
